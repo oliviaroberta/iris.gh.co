@@ -44,6 +44,18 @@
 .waitlist-preview__image img { height: 100%; object-fit: cover; object-position: center 40%; transition: transform 700ms ease; width: 100%; }
 .waitlist-preview__image--full { aspect-ratio: 3449 / 4829; background: var(--wl-champagne); }
 .waitlist-preview__image--full img { object-fit: cover; object-position: center; }
+.waitlist-gallery { position: relative; touch-action: pan-y; }
+.waitlist-gallery > img { inset: 0; opacity: 0; position: absolute; transition: opacity 900ms ease-in-out, transform 700ms ease; }
+.waitlist-gallery > img.is-active { opacity: 1; }
+.waitlist-gallery__arrow { align-items: center; background: rgb(243 234 220 / 88%); border: 1px solid rgb(48 58 49 / 22%); border-radius: 50%; color: var(--wl-olive); display: flex; height: 2.5rem; justify-content: center; opacity: 0; padding: 0; position: absolute; top: 50%; transform: translateY(-50%); transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease; width: 2.5rem; z-index: 2; }
+.waitlist-gallery__arrow--previous { left: .75rem; }
+.waitlist-gallery__arrow--next { right: .75rem; }
+.waitlist-gallery:hover .waitlist-gallery__arrow, .waitlist-gallery:focus-within .waitlist-gallery__arrow { opacity: 1; }
+.waitlist-gallery__arrow:hover, .waitlist-gallery__arrow:focus-visible { background: var(--wl-olive); color: var(--wl-cream); }
+.waitlist-gallery__arrow svg { height: 1.15rem; width: 1.15rem; }
+.waitlist-gallery__dots { align-items: center; background: rgb(30 38 31 / 42%); border-radius: 1rem; bottom: .75rem; display: flex; gap: .45rem; left: 50%; padding: .4rem .55rem; position: absolute; transform: translateX(-50%); z-index: 2; }
+.waitlist-gallery__dots button { background: rgb(255 255 255 / 56%); border: 0; border-radius: 50%; height: .45rem; padding: 0; transition: background-color 180ms ease, transform 180ms ease; width: .45rem; }
+.waitlist-gallery__dots button.is-active { background: white; transform: scale(1.35); }
 .waitlist-preview article:hover img { transform: scale(1.025); }
 .waitlist-preview h3 { font-family: var(--font-waitlist-body); font-size: 1rem; font-weight: 700; letter-spacing: .08em; line-height: 1.4; margin-top: 1rem; text-transform: uppercase; }
 .waitlist-preview article > p { color: #4f574f; font-size: 1rem; line-height: 1.5; margin-top: .2rem; }
@@ -138,6 +150,7 @@
   .waitlist-preview__grid { gap: .7rem; }
   .waitlist-preview__image { aspect-ratio: 3 / 4; }
   .waitlist-preview__image--full { aspect-ratio: 3449 / 4829; }
+  .waitlist-gallery__arrow { height: 2.25rem; opacity: .92; width: 2.25rem; }
   .waitlist-preview h3 { font-size: .95rem; letter-spacing: .05em; }
   .waitlist-preview article > p { font-size: .95rem; }
   .waitlist-questionnaire { min-height: 44rem; padding: 2.2rem .9rem; }

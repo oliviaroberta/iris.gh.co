@@ -44,7 +44,7 @@ export default function HeroSection() {
             <span className="hero-section__title-secondary">Made for you.</span>
           </h1>
 
-          <Button to="/collections">Explore the Collection</Button>
+          <Button to="/shop">Explore the Collection</Button>
         </div>
       </Container>
     </section>

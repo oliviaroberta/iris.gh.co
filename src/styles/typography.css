@@ -8,10 +8,10 @@
 @import '@fontsource/playfair-display/latin-400-italic.css';
 
 :root {
-  --font-display: 'Iowan Old Style', 'Baskerville', 'Times New Roman', serif;
-  --font-body: 'Avenir Next', 'Segoe UI', sans-serif;
-  --font-waitlist-display: 'Playfair Display', Georgia, serif;
-  --font-waitlist-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-waitlist-display: var(--font-display);
+  --font-waitlist-body: var(--font-body);
 }
 
 body {
@@ -31,14 +31,14 @@ p {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   color: var(--color-text);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 h1 {
-  font-size: clamp(1rem, 4vw, 4.75rem);
+  font-size: clamp(2.4rem, 4vw, 4.75rem);
   letter-spacing: -0.035em;
 }
 
@@ -50,6 +50,18 @@ h2 {
 h3 {
   font-size: clamp(1.5rem, 2vw, 2rem);
   letter-spacing: -0.015em;
+}
+
+.hero-section__content h1,
+.section-heading h2,
+.product-page h1,
+.shop-intro h1,
+.privacy-content h1,
+.size-guide__section-heading h2,
+.size-guide__between h2,
+.size-guide__fit h2 {
+  font-family: var(--font-display);
+  line-height: 1.08;
 }
 
 p {

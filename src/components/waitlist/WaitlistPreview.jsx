@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { products } from '../../data/products';
-import agyeiwaaPreview from '../../assets/images/waitlist/IMG_4525-Edit.jpg';
-import ohemaaPreview from '../../assets/images/waitlist/IMG_4395-Edit.jpg';
-import alternateLookOne from '../../assets/images/waitlist/2-Edit.jpg';
-import alternateLookTwo from '../../assets/images/waitlist/3-Edit.jpg';
-import ohemaaDetail from '../../assets/images/waitlist/IMG_4448-Edit.jpeg';
-import agyeiwaaDetail from '../../assets/images/waitlist/IMG_4562-Edit.jpeg';
+import agyeiwaaPreview from '../../assets/images/waitlist/IMG_4525-Edit.webp';
+import ohemaaPreview from '../../assets/images/waitlist/IMG_4395-Edit.webp';
+import alternateLookOne from '../../assets/images/waitlist/2-Edit.webp';
+import alternateLookTwo from '../../assets/images/waitlist/3-Edit.webp';
+import ohemaaDetail from '../../assets/images/waitlist/IMG_4448-Edit.webp';
+import agyeiwaaDetail from '../../assets/images/waitlist/IMG_4562-Edit.webp';
 
 // These temporary image arrays can be replaced with the final product photography later.
 const previewImages = {

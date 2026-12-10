@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import Button from '../../components/common/Button';
 import Container from '../../components/common/Container';
-import heroImageOne from '../../assets/images/home/iris-hero-ss26-01.png';
-import heroImageTwo from '../../assets/images/home/iris-hero-ss26-02.png';
-import heroImageThree from '../../assets/images/home/iris-hero-ss26-03.png';
+import heroImageOne from '../../assets/images/home/iris-hero-ss26-01.webp';
+import heroImageTwo from '../../assets/images/home/iris-hero-ss26-02.webp';
+import heroImageThree from '../../assets/images/home/iris-hero-ss26-03.webp';
 
 const campaignImages = [heroImageOne, heroImageTwo, heroImageThree];
 

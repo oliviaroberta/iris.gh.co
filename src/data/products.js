@@ -1,6 +1,6 @@
-import kenteHemImage from '../assets/images/collections/kente-hem-wide-leg-jean.png';
-import blackPocketImage from '../assets/images/collections/black-pocket-accent-wide-leg-jean.png';
-import sideInsertImage from '../assets/images/collections/african-print-side-insert-wide-leg-jean.png';
+import kenteHemImage from '../assets/images/collections/kente-hem-wide-leg-jean.webp';
+import blackPocketImage from '../assets/images/collections/black-pocket-accent-wide-leg-jean.webp';
+import sideInsertImage from '../assets/images/collections/african-print-side-insert-wide-leg-jean.webp';
 
 export const products = [
   // Prices and sizing are temporary placeholders pending client confirmation.

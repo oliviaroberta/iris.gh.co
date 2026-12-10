@@ -1,5 +1,5 @@
 
-import heritageDenimImage from '../assets/images/collections/kente-hem-wide-leg-jean.png';
+import heritageDenimImage from '../assets/images/collections/kente-hem-wide-leg-jean.webp';
 
 export const collections = [
    {

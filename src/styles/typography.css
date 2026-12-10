@@ -1,55 +1,68 @@
 
-@import '@fontsource/dm-sans/latin-400.css';
-@import '@fontsource/dm-sans/latin-500.css';
-@import '@fontsource/dm-sans/latin-600.css';
-@import '@fontsource/dm-sans/latin-700.css';
-@import '@fontsource/playfair-display/latin-500.css';
-@import '@fontsource/playfair-display/latin-600.css';
-@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/jost/latin-300.css';
+@import '@fontsource/jost/latin-400.css';
+@import '@fontsource/jost/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-300.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
 
 :root {
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Jost', system-ui, sans-serif;
   --font-waitlist-display: var(--font-display);
   --font-waitlist-body: var(--font-body);
 }
 
 body {
   font-family: var(--font-body);
+  font-synthesis: none;
   font-size: 1rem;
   line-height: 1.65;
   font-weight: 400;
 }
 
+p,
+li,
+label,
+input,
+textarea,
+select,
+button {
+  font-family: var(--font-body);
+}
+
 h1,
 h2,
 h3,
+h4,
 p {
   margin: 0;
 }
 
 h1,
 h2,
-h3 {
-  font-family: var(--font-body);
+h3,
+h4 {
+  font-family: var(--font-display);
   color: var(--color-text);
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 400;
+  line-height: 1.08;
 }
 
 h1 {
   font-size: clamp(2.4rem, 4vw, 4.75rem);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 h2 {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
-  letter-spacing: -0.025em;
+  letter-spacing: -0.018em;
 }
 
 h3 {
   font-size: clamp(1.5rem, 2vw, 2rem);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .hero-section__content h1,

@@ -1,3 +1,29 @@
-import Container from '../../components/common/Container'; import Button from '../../components/common/Button'; import SectionHeading from '../../components/common/SectionHeading'; import { useCart } from '../../hooks/useCart'; import { formatCurrency } from '../../utils/formatCurrency';
-export default function CartPage() { const { items, total, updateQuantity, removeItem } = useCart(); return <section className="page-section"><Container><SectionHeading eyebrow="Cart" title="Your selection." description={items.length ? 'Review your selected pieces before checkout.' : 'Your cart is currently empty.'} />{items.length > 0 && <div className="cart-list">{items.map((item) => <article key={item.id}><div><h2>{item.name}</h2><p>{formatCurrency(item.price)}</p></div><label>Quantity <input type="number" min="1" value={item.quantity} onChange={(event) => updateQuantity(item.id, Number(event.target.value))} /></label><button type="button" onClick={() => removeItem(item.id)}>Remove</button></article>)}<div className="cart-total"><strong>Total</strong><strong>{formatCurrency(total)}</strong></div><Button disabled>Checkout coming soon</Button></div>}</Container></section>; }
- 
+import { useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import Container from '../../components/common/Container';
+import SectionHeading from '../../components/common/SectionHeading';
+import { useCart } from '../../hooks/useCart';
+
+const pageSize = 5;
+
+export default function CartPage() {
+  const { items, updateQuantity, removeItem } = useCart();
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(items.length / pageSize));
+  const visible = items.slice((page - 1) * pageSize, page * pageSize);
+  useEffect(() => { if (page > pages) setPage(pages); }, [page, pages]);
+
+  return <section className="page-section cart-page"><Container>
+    <SectionHeading eyebrow="Shopping Bag" title="Your selection." description={items.length ? 'Review your selected pieces and sizes.' : 'Your bag is currently empty.'} />
+    {visible.length ? <div className="cart-list">
+      {visible.map((item) => <article key={item.lineId}>
+        <Link to={`/shop/${item.slug}`}><img src={item.images[0]} alt="" /></Link>
+        <div className="cart-list__details"><h2><Link to={`/shop/${item.slug}`}>{item.name}</Link></h2><p>Size: {item.size}</p><button type="button" onClick={() => removeItem(item.lineId)}>Remove</button></div>
+        <div className="cart-list__quantity"><span>Quantity</span><div><button type="button" onClick={() => updateQuantity(item.lineId, item.quantity - 1)} disabled={item.quantity === 1} aria-label={`Decrease ${item.name} quantity`}><Minus /></button><output>{item.quantity}</output><button type="button" onClick={() => updateQuantity(item.lineId, item.quantity + 1)} disabled={item.quantity === 10} aria-label={`Increase ${item.name} quantity`}><Plus /></button></div></div>
+      </article>)}
+      {pages > 1 && <div className="cart-pagination"><button type="button" disabled={page === 1} onClick={() => setPage((value) => value - 1)} aria-label="Previous bag page"><ChevronLeft /></button><span>{page} / {pages}</span><button type="button" disabled={page === pages} onClick={() => setPage((value) => value + 1)} aria-label="Next bag page"><ChevronRight /></button></div>}
+      <div className="cart-list__actions"><Link to="/shop">Continue shopping</Link><button type="button" disabled>Checkout coming soon</button></div>
+    </div> : <div className="cart-empty"><Link to="/shop">Explore the collection</Link></div>}
+  </Container></section>;
+}

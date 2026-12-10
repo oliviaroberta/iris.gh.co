@@ -1,0 +1,709 @@
+/* ========================================
+   IRIS — OUR STORY PAGE
+======================================== */
+
+.iris-story {
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* ========================================
+   SECTION 1 — EDITORIAL INTRODUCTION
+======================================== */
+
+.iris-story-hero {
+  position: relative;
+  min-height: 560px;
+  padding: 90px 24px;
+  background: #e6d8c3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+}
+
+/* Oversized decorative lettering */
+
+.iris-story-hero__background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(240px, 35vw, 600px);
+  font-weight: 400;
+  letter-spacing: -0.08em;
+
+  color: #3e4a3f;
+  opacity: 0.055;
+
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Centered editorial panel */
+
+.iris-story-hero__content {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 920px);
+
+  padding: 75px 70px;
+
+  background: #f3eadc;
+
+  border: 1px solid rgba(62, 74, 63, 0.1);
+  border-radius: 24px;
+
+  text-align: center;
+
+  box-shadow: 0 20px 55px rgba(62, 74, 63, 0.055);
+}
+
+/* Small editorial label */
+
+.iris-story-hero__eyebrow {
+  display: block;
+
+  margin-bottom: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  color: #3e4a3f;
+}
+
+/* Main heading */
+
+.iris-story-hero__title {
+  margin: 0;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(44px, 5.5vw, 76px);
+  font-weight: 400;
+
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+
+  color: #29372e;
+}
+
+/* Decorative divider */
+
+.iris-story-hero__divider {
+  width: 70px;
+  height: 1px;
+
+  margin: 32px auto;
+
+  background: rgba(62, 74, 63, 0.35);
+}
+
+/* Supporting text */
+
+.iris-story-hero__description {
+  max-width: 620px;
+
+  margin: 0 auto;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.9;
+
+  color: #596359;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .iris-story-hero {
+    min-height: 500px;
+    padding: 70px 28px;
+  }
+
+  .iris-story-hero__content {
+    padding: 65px 45px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+  .iris-story-hero {
+    min-height: 480px;
+    padding: 55px 18px;
+  }
+
+  .iris-story-hero__background {
+    font-size: 65vw;
+  }
+
+  .iris-story-hero__content {
+    padding: 55px 24px;
+    border-radius: 14px;
+  }
+
+  .iris-story-hero__eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    margin-bottom: 25px;
+  }
+
+  .iris-story-hero__title {
+    font-size: clamp(40px, 10vw, 54px);
+    line-height: 1.16;
+  }
+
+  .iris-story-hero__divider {
+    margin: 25px auto;
+  }
+
+  .iris-story-hero__description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* ========================================
+   SECTION 2 — THE STORY
+======================================== */
+
+.iris-story-origin {
+  width: 100%;
+  padding: 110px 0;
+  background: #f3eadc;
+}
+
+.iris-story-origin__container {
+  width: min(100% - 80px, 1360px);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: clamp(50px, 7vw, 110px);
+  align-items: center;
+}
+
+/* LEFT — CONTENT */
+
+.iris-story-origin__content {
+  max-width: 650px;
+}
+
+.iris-story-origin__eyebrow {
+  display: block;
+  margin-bottom: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  color: #3e4a3f;
+}
+
+.iris-story-origin__title {
+  margin: 0;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(42px, 4.2vw, 66px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  color: #29372e;
+}
+
+.iris-story-origin__title em {
+  font-weight: 400;
+}
+
+.iris-story-origin__divider {
+  width: 65px;
+  height: 1px;
+
+  margin: 35px 0;
+
+  background: rgba(62, 74, 63, 0.35);
+}
+
+.iris-story-origin__content p {
+  margin: 0 0 22px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.95;
+
+  color: #596359;
+}
+
+.iris-story-origin__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* RIGHT — PHOTOGRAPHY */
+
+.iris-story-origin__visual {
+  width: 100%;
+}
+
+.iris-story-origin__image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent,
+      transparent 20px,
+      rgba(62, 74, 63, 0.025) 20px,
+      rgba(62, 74, 63, 0.025) 21px
+    ),
+    #e6d8c3;
+
+  border: 1px solid rgba(62, 74, 63, 0.12);
+
+  text-align: center;
+}
+
+.iris-story-origin__image-placeholder span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #3e4a3f;
+}
+
+.iris-story-origin__image-placeholder small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #7c857b;
+}
+
+.iris-story-origin__image-caption {
+  display: block;
+  margin-top: 16px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7c857b;
+}
+
+/* ========================================
+   SECTION 2 — TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .iris-story-origin {
+    padding: 85px 0;
+  }
+
+  .iris-story-origin__container {
+    width: min(100% - 48px, 900px);
+    gap: 40px;
+  }
+
+  .iris-story-origin__title {
+    font-size: clamp(38px, 4.5vw, 54px);
+  }
+
+  .iris-story-origin__content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+/* ========================================
+   SECTION 2 — MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .iris-story-origin {
+    padding: 70px 0;
+  }
+
+  .iris-story-origin__container {
+    width: min(100% - 36px, 540px);
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .iris-story-origin__eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .iris-story-origin__title {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  .iris-story-origin__divider {
+    margin: 26px 0;
+  }
+
+  .iris-story-origin__content p {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+
+  .iris-story-origin__image-placeholder {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* ========================================
+   SECTION 3 — OUR PHILOSOPHY
+======================================== */
+
+.iris-story-philosophy {
+  width: 100%;
+  padding: 115px 0;
+  background: #e6d8c3;
+}
+
+.iris-story-philosophy__container {
+  width: min(100% - 80px, 1360px);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: clamp(60px, 8vw, 130px);
+  align-items: center;
+}
+
+/* LEFT — CONTENT */
+
+.iris-story-philosophy__content {
+  max-width: 620px;
+}
+
+.iris-story-philosophy__eyebrow {
+  display: block;
+  margin-bottom: 30px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  color: #3e4a3f;
+}
+
+.iris-story-philosophy__title {
+  margin: 0 0 38px;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(44px, 4.8vw, 72px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+
+  color: #29372e;
+}
+
+.iris-story-philosophy__title em {
+  font-weight: 400;
+}
+
+.iris-story-philosophy__content p {
+  margin: 0 0 22px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.95;
+
+  color: #596359;
+}
+
+.iris-story-philosophy__content p:last-child {
+  margin-bottom: 0;
+}
+
+/* RIGHT — PRINCIPLES */
+
+.iris-story-philosophy__principles {
+  width: 100%;
+}
+
+.iris-story-philosophy__principle {
+  padding: 25px 0 28px;
+  border-top: 1px solid rgba(62, 74, 63, 0.25);
+}
+
+.iris-story-philosophy__principle:last-child {
+  border-bottom: 1px solid rgba(62, 74, 63, 0.25);
+}
+
+.iris-story-philosophy__number {
+  display: block;
+  margin-bottom: 14px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+
+  color: #7b8275;
+}
+
+.iris-story-philosophy__principle h3 {
+  margin: 0;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(24px, 2.5vw, 35px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+
+  color: #29372e;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .iris-story-philosophy {
+    padding: 85px 0;
+  }
+
+  .iris-story-philosophy__container {
+    width: min(100% - 48px, 900px);
+    gap: 45px;
+  }
+
+  .iris-story-philosophy__title {
+    font-size: clamp(38px, 5vw, 56px);
+  }
+
+  .iris-story-philosophy__content p {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .iris-story-philosophy {
+    padding: 75px 0;
+  }
+
+  .iris-story-philosophy__container {
+    width: min(100% - 36px, 540px);
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .iris-story-philosophy__eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .iris-story-philosophy__title {
+    font-size: clamp(38px, 9vw, 52px);
+    margin-bottom: 28px;
+  }
+
+  .iris-story-philosophy__content p {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+
+  .iris-story-philosophy__principle {
+    padding: 22px 0 25px;
+  }
+
+  .iris-story-philosophy__principle h3 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+}
+
+
+/* ========================================
+   SECTION 4 — MEET THE FOUNDER
+======================================== */
+
+.iris-story-founder {
+  padding: 115px 0;
+  background: #f3eadc;
+}
+
+.iris-story-founder__container {
+  width: min(100% - 80px, 1360px);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  gap: clamp(60px, 8vw, 130px);
+  align-items: center;
+}
+
+/* FOUNDER PORTRAIT */
+
+.iris-story-founder__visual {
+  width: 100%;
+}
+
+.iris-story-founder__image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  background: #e6d8c3;
+  border: 1px solid rgba(62, 74, 63, 0.12);
+}
+
+.iris-story-founder__image-placeholder span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #3e4a3f;
+}
+
+.iris-story-founder__image-placeholder small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #7c857b;
+}
+
+/* FOUNDER STORY */
+
+.iris-story-founder__content {
+  max-width: 620px;
+}
+
+.iris-story-founder__eyebrow {
+  display: block;
+  margin-bottom: 28px;
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: #3e4a3f;
+}
+
+.iris-story-founder__title {
+  margin: 0;
+
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  color: #29372e;
+}
+
+.iris-story-founder__title em {
+  font-weight: 400;
+}
+
+.iris-story-founder__divider {
+  width: 65px;
+  height: 1px;
+  margin: 35px 0;
+  background: rgba(62, 74, 63, 0.35);
+}
+
+.iris-story-founder__placeholder {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.95;
+  color: #596359;
+}
+
+.iris-story-founder__signature {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 35px;
+}
+
+.iris-story-founder__signature span {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-style: italic;
+  color: #29372e;
+}
+
+.iris-story-founder__signature small {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7c857b;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .iris-story-founder {
+    padding: 85px 0;
+  }
+
+  .iris-story-founder__container {
+    width: min(100% - 48px, 900px);
+    gap: 45px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .iris-story-founder {
+    padding: 70px 0;
+  }
+
+  .iris-story-founder__container {
+    width: min(100% - 36px, 540px);
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .iris-story-founder__title {
+    font-size: clamp(40px, 9vw, 52px);
+  }
+
+  .iris-story-founder__placeholder {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .iris-story-founder__divider {
+    margin: 26px 0;
+  }
+}

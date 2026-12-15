@@ -2054,3 +2054,58 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 }
 @media (max-width: 900px) { .lookbook-gallery { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .lookbook-gallery { grid-template-columns: 1fr; } }
+
+/* Studio campaign photography: the left of each desktop slide is soft-focus space for the headline */
+.hero-section__media { object-position: right center; }
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .hero-section__media { object-position: right center; transform: none; }
+}
+@media (max-width: 700px) {
+  .hero-section__media { object-position: center top; }
+}
+
+/* Home: shop the edition */
+.home-shop-edition { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.home-shop-edition__heading { align-items: end; display: flex; gap: 1rem; justify-content: space-between; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+.home-shop-edition__heading h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.05; margin-top: .5rem; }
+.home-shop-edition__all { border-bottom: 1px solid currentColor; color: inherit; font-size: .78rem; letter-spacing: .14em; padding-bottom: .2rem; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+.home-shop-edition__grid { display: grid; gap: clamp(1rem, 2vw, 1.75rem); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-shop-edition__media { background: var(--color-champagne); overflow: hidden; position: relative; }
+.home-shop-edition__media > a { display: block; position: relative; }
+.home-shop-edition__media img { aspect-ratio: 3 / 4; display: block; object-fit: cover; object-position: center top; transition: opacity 450ms ease, transform 600ms cubic-bezier(.22, 1, .36, 1); width: 100%; }
+.home-shop-edition__alt { inset: 0; opacity: 0; position: absolute; }
+.home-shop-edition__media:hover .home-shop-edition__alt { opacity: 1; }
+.home-shop-edition__media:hover img { transform: scale(1.02); }
+.home-shop-edition__details { padding-top: 1rem; }
+.home-shop-edition__details h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; line-height: 1.15; }
+.home-shop-edition__details h3 a { color: inherit; text-decoration: none; }
+.home-shop-edition__details p { color: var(--color-text-muted); font-size: .8rem; margin-top: .2rem; }
+.home-shop-edition__details .home-shop-edition__price { color: var(--color-text); font-size: .95rem; font-weight: 500; margin-top: .45rem; }
+@media (max-width: 900px) {
+  .home-shop-edition__grid { display: flex; gap: .9rem; margin-right: calc(-1 * var(--page-padding)); overflow-x: auto; padding-right: var(--page-padding); scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .home-shop-edition__grid::-webkit-scrollbar { display: none; }
+  .home-shop-edition__card { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+/* Shop grid: second photo on hover */
+.shop-product-card__media { position: relative; }
+.shop-product-card__alt { inset: 0; opacity: 0; position: absolute; }
+.shop-product-card__media:hover .shop-product-card__alt { opacity: 1; }
+.shop-product-card__media img { object-position: center top; }
+.hero-section__content .eyebrow { color: rgb(255 255 255 / 88%); justify-self: start; width: auto; }
+.hero-section__content .eyebrow::before { display: none; }
+.hero-section__content .button { justify-self: start; }
+@media (max-width: 700px) {
+  .hero-section .container { align-items: flex-end; padding-bottom: 3.5rem; }
+  .hero-section__content { max-width: 100%; padding-top: 0; }
+  .hero-section__overlay { background: linear-gradient(180deg, rgb(0 0 0 / 0%) 40%, rgb(0 0 0 / 62%) 100%) !important; }
+}
+
+/* Studio photos: keep faces in frame */
+.home-story-preview__image { object-position: center 15%; }
+.home-featured-collection__image { height: 30rem; min-height: 30rem; object-position: center 20%; }
+@media (max-width: 1024px) {
+  .home-featured-collection__image { height: 26rem; min-height: 26rem; }
+}
+.product-page__media > img { aspect-ratio: 4 / 5; height: auto; max-height: 52rem; }
+.product-page__thumbnails img { aspect-ratio: 4 / 5; object-position: center top; }

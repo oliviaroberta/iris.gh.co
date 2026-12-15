@@ -1,5 +1,5 @@
 import './StoryPage.css';
-import storyDuoImage from '../../assets/images/story/iris-story-duo.webp';
+import storyDuoImage from '../../assets/images/home/campaign-1-mobile.webp';
 
 // Set to true once the founder's portrait, name and personal note are ready.
 const SHOW_FOUNDER_SECTION = false;
@@ -82,7 +82,7 @@ export default function StoryPage() {
       <img
         className="iris-story-origin__image"
         src={storyDuoImage}
-        alt="Two women wearing IRIS wide-leg jeans with African textile side panels"
+        alt="Three women laughing with IRIS shopping bags"
         loading="lazy"
       />
 

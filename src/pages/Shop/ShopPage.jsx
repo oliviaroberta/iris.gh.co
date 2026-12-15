@@ -93,7 +93,7 @@ export default function ShopPage() {
             <div className="shop-product-grid">
               {visibleProducts.map((product) => (
                 <article className="shop-product-card" key={product.id}>
-                  <div className="shop-product-card__media-wrap"><Link className="shop-product-card__media" to={`/shop/${product.slug}`} aria-label={`View ${product.name}`}><img src={product.images[0]} alt={product.name} /></Link><WishlistButton product={product} /></div>
+                  <div className="shop-product-card__media-wrap"><Link className="shop-product-card__media" to={`/shop/${product.slug}`} aria-label={`View ${product.name}`}><img src={product.images[0]} alt={product.name} />{product.images[1] && <img className="shop-product-card__alt" src={product.images[1]} alt="" aria-hidden="true" loading="lazy" />}</Link><WishlistButton product={product} /></div>
                   <div className="shop-product-card__details"><div><h2><Link to={`/shop/${product.slug}`}>{product.name}</Link></h2><p className="shop-product-card__price">{formatCurrency(product.price)}</p></div><Link className="shop-product-card__bag" to={`/shop/${product.slug}`} aria-label={`Choose options for ${product.name}`}><ShoppingBag aria-hidden="true" size={20} /></Link></div>
                 </article>
               ))}

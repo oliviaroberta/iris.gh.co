@@ -1,6 +1,4 @@
-import kenteHemImage from '../assets/images/collections/kente-hem-wide-leg-jean.webp';
-import blackPocketImage from '../assets/images/collections/black-pocket-accent-wide-leg-jean.webp';
-import sideInsertImage from '../assets/images/collections/african-print-side-insert-wide-leg-jean.webp';
+import ohemaaDarkWash from '../assets/images/waitlist/2-Edit.webp';
 import ohemaaStudio from '../assets/images/waitlist/IMG_4395-Edit.webp';
 import ohemaaMovement from '../assets/images/waitlist/IMG_4448-Edit.webp';
 import agyeiwaaStudio from '../assets/images/waitlist/IMG_4525-Edit.webp';
@@ -9,6 +7,7 @@ import sideInsertStudio from '../assets/images/waitlist/IMG_4562-Edit.webp';
 
 export const products = [
   // Prices and sizing are temporary placeholders pending client confirmation.
+  // Photos: studio shoot. More angles will be added when products move to Sanity.
   {
     id: 'ohemaa',
     slug: 'ohemaa-wide-leg-jean',
@@ -18,7 +17,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [kenteHemImage, ohemaaStudio, ohemaaMovement],
+    images: [ohemaaStudio, ohemaaMovement, ohemaaDarkWash],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Light Blue'],
     description:
@@ -39,7 +38,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [blackPocketImage, agyeiwaaStudio, agyeiwaaSidePanel],
+    images: [agyeiwaaStudio, agyeiwaaSidePanel],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Black'],
     description:
@@ -60,7 +59,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [sideInsertImage, sideInsertStudio],
+    images: [sideInsertStudio],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Indigo'],
     description:

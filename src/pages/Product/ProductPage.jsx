@@ -25,7 +25,7 @@ export default function ProductPage() {
 
   if (!product) return <section className="page-section"><Container><h1>Product not found</h1><Link to="/shop">Return to shop</Link></Container></section>;
   const galleryViews = product.images.length > 1
-    ? product.images.map((src) => ({ src, position: 'center' }))
+    ? product.images.map((src) => ({ src, position: 'center top' }))
     : [{ src: product.images[0], position: 'center' }, { src: product.images[0], position: 'center bottom' }];
   const addToBag = () => {
     const result = addItem(product, { size, quantity });

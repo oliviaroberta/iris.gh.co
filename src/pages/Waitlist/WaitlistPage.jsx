@@ -3,12 +3,12 @@ import WaitlistHero from '../../components/waitlist/WaitlistHero';
 import WaitlistPreview from '../../components/waitlist/WaitlistPreview';
 import WaitlistForm from '../../components/waitlist/WaitlistForm';
 import WaitlistSuccess from '../../components/waitlist/WaitlistSuccess';
-import heroSlideOne from '../../assets/images/waitlist/IRIS_Hero_Slide_1_IMG_4437_1920x1080.jpg';
-import heroSlideTwo from '../../assets/images/waitlist/IRIS_Hero_Slide_2_IMG_4400_1920x1080.jpg';
-import heroSlideThree from '../../assets/images/waitlist/IRIS_Hero_Slide_3_IMG_4610_1920x1080.jpg';
-import mobileSlideOne from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_2.jpeg';
-import mobileSlideTwo from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_1.jpeg';
-import mobileSlideThree from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_3.jpeg';
+import heroSlideOne from '../../assets/images/home/campaign-1-desktop.webp';
+import heroSlideTwo from '../../assets/images/home/campaign-2-desktop.webp';
+import heroSlideThree from '../../assets/images/home/campaign-3-desktop.webp';
+import mobileSlideOne from '../../assets/images/home/campaign-1-mobile.webp';
+import mobileSlideTwo from '../../assets/images/home/campaign-2-mobile.webp';
+import mobileSlideThree from '../../assets/images/home/campaign-3-mobile.webp';
 import irisLogo from '../../assets/images/branding/iris-logo-primary.webp';
 import './WaitlistPage.css';
 

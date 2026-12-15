@@ -69,7 +69,7 @@ export default function ProductPage() {
     </Container>
 
     <Container className="product-reviews">
-      <div className="product-reviews__heading"><div><p className="eyebrow">From our customers</p><h2>Reviews</h2></div><button type="button" onClick={() => setReviewOpen(true)}>Add a Review</button></div>
+      <div className="product-reviews__heading"><div><p className="eyebrow">From our customers</p><h2>Reviews</h2></div>{/* Review submissions are re-enabled once they are saved to Airtable. */}</div>
       <div className="product-reviews__empty"><p>A considered experience, in your words.</p><span>Customer reviews will appear here once they are available.</span></div>
     </Container>
     <ReviewModal open={reviewOpen} onClose={closeReview} product={product} />

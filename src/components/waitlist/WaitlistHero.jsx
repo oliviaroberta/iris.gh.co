@@ -1,4 +1,4 @@
-import irisLogo from '../../assets/images/branding/iris-logo-primary.png';
+import irisLogo from '../../assets/images/branding/iris-logo-primary.webp';
 
 export default function WaitlistHero() {
   const scrollToForm = () => document.querySelector('#join')?.scrollIntoView({ behavior: 'smooth' });

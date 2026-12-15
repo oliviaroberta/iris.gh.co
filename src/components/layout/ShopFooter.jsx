@@ -3,7 +3,7 @@ import { ArrowUp, Camera, Music2 } from 'lucide-react';
 import Container from '../common/Container';
 import { footerNavigation } from '../../data/navigation';
 import { brand } from '../../data/brand';
-import logo from '../../assets/images/branding/iris-logo-primary.png';
+import logo from '../../assets/images/branding/iris-logo-primary.webp';
 
 const Facebook = () => <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1h-3c-4 0-6 2-6 6v2H6v4h3v9z" /></svg>;
 const socialIcons = { Instagram: Camera, Facebook, TikTok: Music2 };

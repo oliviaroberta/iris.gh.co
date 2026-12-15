@@ -9,7 +9,7 @@ import heroSlideThree from '../../assets/images/waitlist/IRIS_Hero_Slide_3_IMG_4
 import mobileSlideOne from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_2.jpeg';
 import mobileSlideTwo from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_1.jpeg';
 import mobileSlideThree from '../../assets/images/waitlist/IRIS_Hero_Mobile_Slide_3.jpeg';
-import irisLogo from '../../assets/images/branding/iris-logo-primary.png';
+import irisLogo from '../../assets/images/branding/iris-logo-primary.webp';
 import './WaitlistPage.css';
 
 const heroSlides = [

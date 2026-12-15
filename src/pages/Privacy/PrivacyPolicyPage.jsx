@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import irisLogo from '../../assets/images/branding/iris-logo-primary.png';
+import irisLogo from '../../assets/images/branding/iris-logo-primary.webp';
 import './PrivacyPolicyPage.css';
 
 const sections = [

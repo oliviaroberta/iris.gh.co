@@ -1,6 +1,11 @@
 import kenteHemImage from '../assets/images/collections/kente-hem-wide-leg-jean.webp';
 import blackPocketImage from '../assets/images/collections/black-pocket-accent-wide-leg-jean.webp';
 import sideInsertImage from '../assets/images/collections/african-print-side-insert-wide-leg-jean.webp';
+import ohemaaStudio from '../assets/images/waitlist/IMG_4395-Edit.webp';
+import ohemaaMovement from '../assets/images/waitlist/IMG_4448-Edit.webp';
+import agyeiwaaStudio from '../assets/images/waitlist/IMG_4525-Edit.webp';
+import agyeiwaaSidePanel from '../assets/images/waitlist/3-Edit.webp';
+import sideInsertStudio from '../assets/images/waitlist/IMG_4562-Edit.webp';
 
 export const products = [
   // Prices and sizing are temporary placeholders pending client confirmation.
@@ -13,7 +18,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [kenteHemImage],
+    images: [kenteHemImage, ohemaaStudio, ohemaaMovement],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Light Blue'],
     description:
@@ -34,7 +39,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [blackPocketImage],
+    images: [blackPocketImage, agyeiwaaStudio, agyeiwaaSidePanel],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Black'],
     description:
@@ -55,7 +60,7 @@ export const products = [
     price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
-    images: [sideInsertImage],
+    images: [sideInsertImage, sideInsertStudio],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Indigo'],
     description:

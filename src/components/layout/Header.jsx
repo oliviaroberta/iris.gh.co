@@ -5,7 +5,7 @@ import { primaryNavigation } from '../../data/navigation';
 import { useCart } from '../../hooks/useCart';
 import { useWishlist } from '../../hooks/useWishlist';
 import { useScrollDirection } from '../../hooks/useScrollDirection';
-import logoFull from '../../assets/images/branding/iris-logo-primary.png';
+import logoFull from '../../assets/images/branding/iris-logo-primary.webp';
 import MobileMenu from './MobileMenu';
 import WishlistDrawer from '../product/WishlistDrawer';
 

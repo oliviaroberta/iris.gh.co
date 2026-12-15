@@ -1,8 +1,12 @@
 import './StoryPage.css';
+import storyDuoImage from '../../assets/images/story/iris-story-duo.webp';
+
+// Set to true once the founder's portrait, name and personal note are ready.
+const SHOW_FOUNDER_SECTION = false;
 
 export default function StoryPage() {
   return (
-    <main className="iris-story">
+    <div className="iris-story">
       {/* SECTION 1 — EDITORIAL INTRODUCTION */}
       <section className="iris-story-hero">
         {/* Decorative background typography */}
@@ -75,14 +79,12 @@ export default function StoryPage() {
 
     {/* RIGHT — EDITORIAL PHOTOGRAPHY */}
     <div className="iris-story-origin__visual">
-      <div
-        className="iris-story-origin__image-placeholder"
-        role="img"
-        aria-label="IRIS editorial denim photography coming soon"
-      >
-        <span>IRIS EDITORIAL PHOTOGRAPHY</span>
-        <small>COMING SOON</small>
-      </div>
+      <img
+        className="iris-story-origin__image"
+        src={storyDuoImage}
+        alt="Two women wearing IRIS wide-leg jeans with African textile side panels"
+        loading="lazy"
+      />
 
       <span className="iris-story-origin__image-caption">
         IRIS — ROOTED IN CULTURE
@@ -148,6 +150,7 @@ export default function StoryPage() {
 </section>
 
 {/* SECTION 4 — MEET THE FOUNDER */}
+{SHOW_FOUNDER_SECTION && (
 <section className="iris-story-founder">
   <div className="iris-story-founder__container">
 
@@ -187,6 +190,7 @@ export default function StoryPage() {
 
   </div>
 </section>
-    </main>
+)}
+    </div>
   );
 }

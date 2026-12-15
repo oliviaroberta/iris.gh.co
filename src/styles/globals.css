@@ -12,9 +12,9 @@ body {
   margin: 0;
 }
 
-body,
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -2026,3 +2026,31 @@ button:disabled {
   .review-modal { padding: .65rem; }
   .review-modal__dialog { max-height: 94vh; padding: 1.5rem 1.1rem; }
 }
+
+/* Lookbook gallery */
+.lookbook-gallery {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: var(--space-xl, 2.5rem);
+}
+.lookbook-gallery__item { color: inherit; display: block; text-decoration: none; }
+.lookbook-gallery figure { margin: 0; }
+.lookbook-gallery img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 400ms ease;
+  width: 100%;
+}
+.lookbook-gallery figure { overflow: hidden; }
+a.lookbook-gallery__item:hover img { transform: scale(1.02); }
+.lookbook-gallery figcaption {
+  color: var(--color-text-muted, #6b6b63);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  margin-top: 0.75rem;
+  text-transform: uppercase;
+}
+@media (max-width: 900px) { .lookbook-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .lookbook-gallery { grid-template-columns: 1fr; } }

@@ -2109,3 +2109,9 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 }
 .product-page__media > img { aspect-ratio: 4 / 5; height: auto; max-height: 52rem; }
 .product-page__thumbnails img { aspect-ratio: 4 / 5; object-position: center top; }
+
+/* Cart subtotal and checkout */
+.cart-list__subtotal { align-items: baseline; display: flex; font-size: 1.05rem; justify-content: flex-end; gap: 1.5rem; margin-top: 1.5rem; }
+.cart-list__subtotal strong { font-size: 1.25rem; font-weight: 500; }
+.cart-list__checkout { background: var(--color-olive); color: var(--color-champagne-light); font-size: .78rem; letter-spacing: .12em; min-height: 3rem; padding: .95rem 2.5rem; text-align: center; text-decoration: none; text-transform: uppercase; }
+.cart-list__checkout:hover { background: var(--color-olive-dark); }

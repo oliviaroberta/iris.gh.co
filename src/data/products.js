@@ -1,3 +1,4 @@
+import { catalog } from './catalog';
 import ohemaaDarkWash from '../assets/images/waitlist/2-Edit.webp';
 import ohemaaStudio from '../assets/images/waitlist/IMG_4395-Edit.webp';
 import ohemaaMovement from '../assets/images/waitlist/IMG_4448-Edit.webp';
@@ -5,7 +6,7 @@ import agyeiwaaStudio from '../assets/images/waitlist/IMG_4525-Edit.webp';
 import agyeiwaaSidePanel from '../assets/images/waitlist/3-Edit.webp';
 import sideInsertStudio from '../assets/images/waitlist/IMG_4562-Edit.webp';
 
-export const products = [
+const baseProducts = [
   // Prices and sizing are temporary placeholders pending client confirmation.
   // Photos: studio shoot. More angles will be added when products move to Sanity.
   {
@@ -14,11 +15,9 @@ export const products = [
     designName: 'Ohemaa',
     name: 'Ohemaa Wide Leg Jean',
     subtitle: 'Kente Hem',
-    price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
     images: [ohemaaStudio, ohemaaMovement, ohemaaDarkWash],
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Light Blue'],
     description:
       'Light-blue wide-leg denim finished with a vibrant Kente hem. A confident meeting of contemporary silhouette and Ghanaian heritage.',
@@ -26,7 +25,6 @@ export const products = [
       'A celebration of elegance, reimagined. Ohemaa brings together a structured wide-leg silhouette and a distinctive Kente finish at the hem, creating a statement that feels familiar, refined and unexpected.',
     featured: true,
     isNew: true,
-    inStock: true,
   },
 
   {
@@ -35,11 +33,9 @@ export const products = [
     designName: 'Agyeiwaa',
     name: 'Agyeiwaa Wide Leg Jean',
     subtitle: 'Side & Pocket Accent',
-    price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
     images: [agyeiwaaStudio, agyeiwaaSidePanel],
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Black'],
     description:
       'A refined wide-leg jean with a distinctive African textile accent through the side and pocket. Minimal in mood, distinctive in detail.',
@@ -47,7 +43,6 @@ export const products = [
       'Where the detail makes the difference. Agyeiwaa uses African textile detailing through the side and pocket to create a refined visual rhythm without overwhelming the silhouette.',
     featured: true,
     isNew: true,
-    inStock: true,
   },
 
   {
@@ -56,11 +51,9 @@ export const products = [
     designName: null,
     name: 'African Print Side-Insert Wide Leg Jean',
     subtitle: 'SS26 Design',
-    price: 750,
     category: 'Jeans',
     collection: 'heritage-denim-edition',
     images: [sideInsertStudio],
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     colors: ['Indigo'],
     description:
       'Wide-leg denim with an integrated African-print side insert.',
@@ -68,6 +61,11 @@ export const products = [
       'An additional SS26 design currently awaiting its final IRIS design name and product story.',
     featured: true,
     isNew: true,
-    inStock: true,
   },
 ];
+
+// Price, sizes and stock come from the shared catalog the payment server checks against.
+export const products = baseProducts.map((product) => {
+  const { price, sizes, inStock } = catalog[product.slug];
+  return { ...product, price, sizes, inStock };
+});

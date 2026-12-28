@@ -2115,3 +2115,10 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 .cart-list__subtotal strong { font-size: 1.25rem; font-weight: 500; }
 .cart-list__checkout { background: var(--color-olive); color: var(--color-champagne-light); font-size: .78rem; letter-spacing: .12em; min-height: 3rem; padding: .95rem 2.5rem; text-align: center; text-decoration: none; text-transform: uppercase; }
 .cart-list__checkout:hover { background: var(--color-olive-dark); }
+
+/* Option and timing lines on cart and product cards */
+.cart-list__option { font-weight: 500; }
+.cart-list__timing { color: var(--color-olive); font-size: .82rem; }
+.cart-list__timing.is-ready { color: #3f6b46; }
+.shop-product-card__availability, .home-shop-edition__availability { color: var(--color-text-muted); font-size: .74rem !important; letter-spacing: .08em; margin-top: .2rem; text-transform: uppercase; }
+.shop-product-card__availability.is-ready { color: #3f6b46; }

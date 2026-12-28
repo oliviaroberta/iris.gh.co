@@ -4,7 +4,8 @@
 
 import { toPesewas } from '../../src/data/checkout.js';
 import { isAllowedOrigin, methodNotAllowed, readJsonBody, sendJson } from '../_lib/http.js';
-import { buildOrder, createReference, summariseItems } from '../_lib/order.js';
+import { buildOrder, createReference, readyItemsForMetadata, summariseItems } from '../_lib/order.js';
+import { CatalogUnavailableError, loadCatalog } from '../_lib/catalog.js';
 import { friendlyFailure, mapPaystackStatus, paystackRequest, PaystackConfigError } from '../_lib/paystack.js';
 import { saveNewOrder } from '../_lib/orders-store.js';
 
@@ -20,7 +21,16 @@ export default async function handler(req, res) {
     return sendJson(res, tooLarge ? 413 : 400, { ok: false, error: tooLarge ? 'Request is too large.' : 'A valid request body is required.' });
   }
 
-  const built = buildOrder(input);
+  let catalog;
+  try {
+    catalog = await loadCatalog({ fresh: true });
+  } catch (error) {
+    if (!(error instanceof CatalogUnavailableError)) throw error;
+    console.error('Catalog unavailable at checkout', error.message);
+    return sendJson(res, 503, { ok: false, code: 'CATALOG_UNAVAILABLE', error: 'We could not check prices and stock just now. Nothing has been charged. Please try again in a minute.' });
+  }
+
+  const built = buildOrder(input, catalog);
   if (built.error) return sendJson(res, 400, { ok: false, ...built });
   const { order } = built;
   const reference = createReference();
@@ -48,7 +58,9 @@ export default async function handler(req, res) {
           total_pesewas: amount,
           customer_name: order.customer.fullName,
           customer_phone: order.customer.phone,
-          items: summariseItems(order.items),
+          items: summariseItems(order.items).slice(0, 900),
+          order_type: order.orderType,
+          ready_items: JSON.stringify(readyItemsForMetadata(order.items)),
           discount_code: order.discountCode,
           delivery_area: order.deliveryAreaLabel,
         },

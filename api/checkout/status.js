@@ -5,6 +5,7 @@
 import { isValidReference, methodNotAllowed, sendJson } from '../_lib/http.js';
 import { friendlyFailure, mapPaystackStatus, paystackRequest, PaystackConfigError, verifiedPaymentProblem } from '../_lib/paystack.js';
 import { markOrder } from '../_lib/orders-store.js';
+import { fulfilPaidOrder } from '../_lib/fulfil.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return methodNotAllowed(res, 'GET');
@@ -35,7 +36,7 @@ export default async function handler(req, res) {
       console.error('Payment verification mismatch', reference, problem, data.amount, data.metadata?.total_pesewas);
       return sendJson(res, 200, { ok: true, reference, state: 'review', message: 'We received a payment but need to check it. We will contact you shortly.' });
     }
-    try { await markOrder(reference, 'Paid', { paidAt: data.paid_at, message: data.gateway_response }); } catch (error) { console.error('Could not mark order paid', reference, error.message); }
+    await fulfilPaidOrder(reference, data);
     return sendJson(res, 200, { ok: true, reference, state, amount: data.amount / 100 });
   }
 

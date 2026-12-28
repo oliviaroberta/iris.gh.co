@@ -3,15 +3,15 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Search, ShoppingBag, SlidersHorizontal, X } from 'lucide-react';
 import Container from '../../components/common/Container';
 import WishlistButton from '../../components/product/WishlistButton';
-import { products } from '../../data/products';
-import { collections } from '../../data/collections';
+import { useCatalog } from '../../hooks/useCatalog';
 import { formatCurrency } from '../../utils/formatCurrency';
 import './shop.css';
 
-const catalogMaxPrice = Math.ceil(Math.max(...products.map((product) => product.price), 0) / 100) * 100;
-const initialFilters = { categories: [], collections: [], shopBy: [], priceMax: catalogMaxPrice };
 
 export default function ShopPage() {
+  const { products, collections } = useCatalog();
+  const catalogMaxPrice = Math.ceil(Math.max(...products.map((product) => product.price), 0) / 100) * 100;
+  const initialFilters = useMemo(() => ({ categories: [], collections: [], shopBy: [], priceMax: Infinity }), []);
   const [searchParams] = useSearchParams();
   const requestedCollection = searchParams.get('collection') || '';
   const collection = collections.some((item) => item.slug === requestedCollection) ? requestedCollection : '';
@@ -31,7 +31,7 @@ export default function ShopPage() {
         && (!normalizedQuery || searchable.includes(normalizedQuery))
         && (!filters.categories.length || filters.categories.some((value) => (value === 'jeans' ? product.category === 'Jeans' : value === 'wide-leg' && isWideLeg)))
         && (!filters.collections.length || filters.collections.includes(product.collection))
-        && (!filters.shopBy.length || filters.shopBy.some((value) => (value === 'new' ? product.isNew === true : value === 'featured' && product.featured === true)))
+        && (!filters.shopBy.length || filters.shopBy.some((value) => (value === 'new' ? product.isNew === true : value === 'ready' ? product.hasReadyStock : value === 'preorder' ? product.canPreorder : value === 'featured' && product.featured === true)))
         && product.price <= filters.priceMax;
     });
     return [...filtered].sort((a, b) => {
@@ -39,9 +39,9 @@ export default function ShopPage() {
       if (sort === 'name-desc') return b.name.localeCompare(a.name);
       return Number(b.featured) - Number(a.featured);
     });
-  }, [collection, filters, query, sort]);
+  }, [collection, filters, products, query, sort]);
 
-  const hasActiveFilters = Boolean(query.trim() || filters.categories.length || filters.collections.length || filters.shopBy.length || filters.priceMax < catalogMaxPrice);
+  const hasActiveFilters = Boolean(query.trim() || filters.categories.length || filters.collections.length || filters.shopBy.length || Number.isFinite(filters.priceMax) && filters.priceMax < catalogMaxPrice);
   const clearFilters = () => { setQuery(''); setFilters(initialFilters); };
   const toggleFilter = (group, value) => setFilters((current) => ({
     ...current,
@@ -78,7 +78,7 @@ export default function ShopPage() {
       <h1 id="shop-products-title" className="visually-hidden">Shop IRIS pieces</h1>
       <Container className="shop-catalog__container">
         <aside className="shop-filter-sidebar" aria-label="Product filters">
-          <FilterControls filters={filters} onToggle={toggleFilter} onPriceChange={(priceMax) => setFilters((current) => ({ ...current, priceMax }))} />
+          <FilterControls filters={filters} maxPrice={catalogMaxPrice} collections={collections} onToggle={toggleFilter} onPriceChange={(priceMax) => setFilters((current) => ({ ...current, priceMax }))} />
         </aside>
         <div className="shop-results">
           <div className="shop-toolbar">
@@ -94,7 +94,7 @@ export default function ShopPage() {
               {visibleProducts.map((product) => (
                 <article className="shop-product-card" key={product.id}>
                   <div className="shop-product-card__media-wrap"><Link className="shop-product-card__media" to={`/shop/${product.slug}`} aria-label={`View ${product.name}`}><img src={product.images[0]} alt={product.name} />{product.images[1] && <img className="shop-product-card__alt" src={product.images[1]} alt="" aria-hidden="true" loading="lazy" />}</Link><WishlistButton product={product} /></div>
-                  <div className="shop-product-card__details"><div><h2><Link to={`/shop/${product.slug}`}>{product.name}</Link></h2><p className="shop-product-card__price">{formatCurrency(product.price)}</p></div><Link className="shop-product-card__bag" to={`/shop/${product.slug}`} aria-label={`Choose options for ${product.name}`}><ShoppingBag aria-hidden="true" size={20} /></Link></div>
+                  <div className="shop-product-card__details"><div><h2><Link to={`/shop/${product.slug}`}>{product.name}</Link></h2><p className="shop-product-card__price">{formatCurrency(product.price)}</p><p className={`shop-product-card__availability${product.hasReadyStock ? ' is-ready' : ''}`}>{product.hasReadyStock ? (product.canPreorder ? 'In stock · or pre-order' : 'In stock') : product.canPreorder ? 'Pre-order' : 'Sold out'}</p></div><Link className="shop-product-card__bag" to={`/shop/${product.slug}`} aria-label={`Choose options for ${product.name}`}><ShoppingBag aria-hidden="true" size={20} /></Link></div>
                 </article>
               ))}
             </div>
@@ -107,7 +107,7 @@ export default function ShopPage() {
         <div className="shop-filter-drawer" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setFiltersOpen(false); }}>
           <div ref={drawerRef} className="shop-filter-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="mobile-filter-title">
             <div className="shop-filter-drawer__header"><h2 id="mobile-filter-title">Filters</h2><button type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters"><X aria-hidden="true" /></button></div>
-            <FilterControls filters={filters} onToggle={toggleFilter} onPriceChange={(priceMax) => setFilters((current) => ({ ...current, priceMax }))} />
+            <FilterControls filters={filters} maxPrice={catalogMaxPrice} collections={collections} onToggle={toggleFilter} onPriceChange={(priceMax) => setFilters((current) => ({ ...current, priceMax }))} />
             <button className="shop-filter-apply" type="button" onClick={() => setFiltersOpen(false)}>Apply Filters · {visibleProducts.length} {visibleProducts.length === 1 ? 'Piece' : 'Pieces'}</button>
           </div>
         </div>
@@ -116,16 +116,17 @@ export default function ShopPage() {
   );
 }
 
-function FilterControls({ filters, onToggle, onPriceChange }) {
+function FilterControls({ filters, onToggle, onPriceChange, maxPrice, collections }) {
+  const priceMax = Number.isFinite(filters.priceMax) ? Math.min(filters.priceMax, maxPrice) : maxPrice;
   return <div className="shop-filter-panel">
     <FilterSection title="Category" group="categories" values={filters.categories} onToggle={onToggle} options={[["jeans", "All Jeans"], ["wide-leg", "Wide-Leg Jeans"]]} />
-    <FilterSection title="Collection" group="collections" values={filters.collections} onToggle={onToggle} options={[["heritage-denim-edition", "Heritage Denim Edition"]]} />
-    <FilterSection title="Shop by" group="shopBy" values={filters.shopBy} onToggle={onToggle} options={[["new", "New Arrivals"], ["featured", "Featured Pieces"]]} />
+    <FilterSection title="Collection" group="collections" values={filters.collections} onToggle={onToggle} options={collections.map((item) => [item.slug, item.name])} />
+    <FilterSection title="Shop by" group="shopBy" values={filters.shopBy} onToggle={onToggle} options={[["ready", "Ready to Ship"], ["preorder", "Pre-order"], ["new", "New Arrivals"], ["featured", "Featured Pieces"]]} />
     <section className="shop-filter-section shop-price-filter">
       <div className="shop-filter-section__divider" aria-hidden="true" />
       <h3 className="shop-filter-section__title">Price (GH₵)</h3>
-      <label><span>Up to <strong>{filters.priceMax}</strong></span><input type="range" min="0" max={catalogMaxPrice} step="50" value={filters.priceMax} onChange={(event) => onPriceChange(Number(event.target.value))} /></label>
-      <div className="shop-price-filter__range"><span>GH₵0</span><span>GH₵{catalogMaxPrice}</span></div>
+      <label><span>Up to <strong>{priceMax}</strong></span><input type="range" min="0" max={maxPrice} step="50" value={priceMax} onChange={(event) => onPriceChange(Number(event.target.value))} /></label>
+      <div className="shop-price-filter__range"><span>GH₵0</span><span>GH₵{maxPrice}</span></div>
     </section>
   </div>;
 }

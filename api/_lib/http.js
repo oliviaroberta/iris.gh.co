@@ -9,12 +9,12 @@ export function sendJson(res, status, body) {
 
 // preferStream: read the untouched request bytes first. The webhook signature is computed
 // over the exact bytes Paystack sent, so re-serialising a parsed body could break it.
-export async function readRawBody(req, { preferStream = false } = {}) {
+export async function readRawBody(req, { preferStream = false, maxBytes = MAX_BODY_BYTES } = {}) {
   if (preferStream && typeof req[Symbol.asyncIterator] === 'function' && req.readable !== false) {
     let raw = '';
     for await (const chunk of req) {
       raw += chunk;
-      if (Buffer.byteLength(raw) > MAX_BODY_BYTES) throw new Error('BODY_TOO_LARGE');
+      if (Buffer.byteLength(raw) > maxBytes) throw new Error('BODY_TOO_LARGE');
     }
     if (raw) return raw;
   }
@@ -24,15 +24,15 @@ export async function readRawBody(req, { preferStream = false } = {}) {
   let raw = '';
   for await (const chunk of req) {
     raw += chunk;
-    if (Buffer.byteLength(raw) > MAX_BODY_BYTES) throw new Error('BODY_TOO_LARGE');
+    if (Buffer.byteLength(raw) > maxBytes) throw new Error('BODY_TOO_LARGE');
   }
   return raw;
 }
 
-export async function readJsonBody(req) {
+export async function readJsonBody(req, { maxBytes = MAX_BODY_BYTES } = {}) {
   if (req.body && typeof req.body === 'object' && !Buffer.isBuffer(req.body)) return req.body;
-  const raw = await readRawBody(req);
-  if (Buffer.byteLength(raw) > MAX_BODY_BYTES) throw new Error('BODY_TOO_LARGE');
+  const raw = await readRawBody(req, { maxBytes });
+  if (Buffer.byteLength(raw) > maxBytes) throw new Error('BODY_TOO_LARGE');
   return JSON.parse(raw || '{}');
 }
 

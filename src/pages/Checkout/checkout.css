@@ -125,3 +125,10 @@
   .checkout-row { gap: 0; }
   .checkout-networks { grid-template-columns: 1fr; }
 }
+
+.checkout-summary li small { display: block; }
+.checkout-summary__timing { color: var(--color-olive) !important; margin-top: .15rem; }
+.checkout-summary__timing.is-ready { color: #3f6b46 !important; }
+.checkout-note--preorder { margin: 0 0 1rem; }
+.checkout-confirmed__items li small { color: var(--color-text-muted); display: block; font-size: .78rem; margin-top: .1rem; }
+.checkout-confirmed__small { font-size: .85rem !important; }

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import Container from '../../components/common/Container';
 import WishlistButton from '../../components/product/WishlistButton';
-import { products } from '../../data/products';
+import { useCatalog } from '../../hooks/useCatalog';
 import { formatCurrency } from '../../utils/formatCurrency';
 
 export default function CollectionPreview() {
+  const { products } = useCatalog();
   const edition = products.filter((product) => product.collection === 'heritage-denim-edition');
 
   return <section className="home-shop-edition">
@@ -30,6 +31,7 @@ export default function CollectionPreview() {
               <h3><Link to={`/shop/${product.slug}`}>{product.name}</Link></h3>
               {product.subtitle && <p>{product.subtitle}</p>}
               <p className="home-shop-edition__price">{formatCurrency(product.price)}</p>
+              <p className="home-shop-edition__availability">{product.hasReadyStock ? 'In stock' : product.canPreorder ? 'Pre-order' : 'Sold out'}</p>
             </div>
           </article>
         ))}

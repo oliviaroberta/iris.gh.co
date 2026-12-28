@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { products } from '../../data/products';
+import { useCatalog } from '../../hooks/useCatalog';
 import { useWishlist } from '../../hooks/useWishlist';
 
 const pageSize = 4;
 
 export default function WishlistDrawer({ open, onClose, triggerRef }) {
+  const { products } = useCatalog();
   const { productSlugs, removeFromWishlist } = useWishlist();
   const [page, setPage] = useState(1);
   const panelRef = useRef(null);

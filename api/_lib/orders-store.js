@@ -2,7 +2,7 @@
 // so checkout still works; Paystack's dashboard remains the record of payments.
 //
 // Expected Airtable table (default name "Orders"), with these fields:
-//   Reference (single line text, primary)   Status (single select: Awaiting payment, Paid, Failed)
+//   Reference (single line text, primary)   Status (single select: Awaiting payment, Paid, Failed, …)   Order type
 //   Customer name   Email   Phone   Delivery area   Address   GPS address   Notes
 //   Items (long text)   Subtotal (number)   Discount code   Discount (number)   Total (number)
 //   MoMo number   MoMo network   Paid at (date/time)   Payment message
@@ -49,6 +49,7 @@ export async function saveNewOrder(reference, order) {
         fields: {
           Reference: reference,
           Status: 'Awaiting payment',
+          'Order type': order.orderType,
           'Customer name': order.customer.fullName,
           Email: order.customer.email,
           Phone: order.customer.phone,

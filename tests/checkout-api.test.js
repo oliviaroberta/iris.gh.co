@@ -7,6 +7,7 @@ import otp from '../api/checkout/otp.js';
 import status from '../api/checkout/status.js';
 import webhook from '../api/paystack-webhook.js';
 import { buildOrder } from '../api/_lib/order.js';
+import { loadCatalog } from '../api/_lib/catalog.js';
 import { normaliseGhanaPhone } from '../src/data/checkout.js';
 
 const SECRET = 'sk_test_123';
@@ -14,7 +15,7 @@ const SECRET = 'sk_test_123';
 const validOrder = () => ({
   customer: { fullName: 'Ama Mensah', email: 'ama@example.com', phone: '024 123 4567', deliveryArea: 'accra', address: 'House 12, Osu, near the clock tower' },
   payment: { phone: '+233551234987', provider: 'mtn' },
-  items: [{ slug: 'ohemaa-wide-leg-jean', size: 'M', quantity: 2, price: 1 }],
+  items: [{ type: 'preorder', slug: 'ohemaa-wide-leg-jean', denim: 'dark-indigo', print: 'kente', size: 'M', quantity: 2, price: 1 }],
 });
 
 function responseMock() {
@@ -53,8 +54,10 @@ test('normalises Ghana mobile numbers', () => {
   assert.equal(normaliseGhanaPhone('0301234567'), null);
 });
 
+const catalog = await loadCatalog();
+
 test('order uses catalog prices, not prices sent by the browser', () => {
-  const { order } = buildOrder(validOrder());
+  const { order } = buildOrder(validOrder(), catalog);
   assert.equal(order.items[0].unitPrice, 750);
   assert.equal(order.subtotal, 1500);
   assert.equal(order.total, 1500);
@@ -62,20 +65,23 @@ test('order uses catalog prices, not prices sent by the browser', () => {
 });
 
 test('discount code is applied on the server', () => {
-  const { order } = buildOrder({ ...validOrder(), discountCode: 'welcome10' });
+  const { order } = buildOrder({ ...validOrder(), discountCode: 'welcome10' }, catalog);
   assert.equal(order.discountCode, 'WELCOME10');
   assert.equal(order.discountAmount, 150);
   assert.equal(order.total, 1350);
-  assert.equal(buildOrder({ ...validOrder(), discountCode: 'FREESTUFF' }).error, 'That discount code is not valid.');
+  assert.equal(buildOrder({ ...validOrder(), discountCode: 'FREESTUFF' }, catalog).error, 'That discount code is not valid.');
 });
 
 test('rejects unknown products, bad sizes and missing details', () => {
-  assert.equal(buildOrder({ ...validOrder(), items: [{ slug: 'nope', size: 'M', quantity: 1 }] }).code, 'UNKNOWN_PRODUCT');
-  assert.equal(buildOrder({ ...validOrder(), items: [{ slug: 'ohemaa-wide-leg-jean', size: 'XXXL', quantity: 1 }] }).code, 'INVALID_SIZE');
-  const missing = buildOrder({ ...validOrder(), customer: { fullName: 'A' } });
+  const pre = (extra) => ({ type: 'preorder', slug: 'ohemaa-wide-leg-jean', denim: 'black', print: 'kente', size: 'M', quantity: 1, ...extra });
+  assert.equal(buildOrder({ ...validOrder(), items: [pre({ slug: 'nope' })] }, catalog).code, 'UNKNOWN_PRODUCT');
+  assert.equal(buildOrder({ ...validOrder(), items: [pre({ size: 'XXXL' })] }, catalog).code, 'INVALID_SIZE');
+  assert.equal(buildOrder({ ...validOrder(), items: [pre({ print: 'made-up' })] }, catalog).code, 'OPTION_UNAVAILABLE');
+  assert.equal(buildOrder({ ...validOrder(), items: [pre({ type: 'ready', piece: 'x' })] }, catalog).code, 'UNKNOWN_PIECE');
+  const missing = buildOrder({ ...validOrder(), customer: { fullName: 'A' } }, catalog);
   assert.deepEqual(missing.fields, ['fullName', 'email', 'phone', 'deliveryArea', 'address']);
-  assert.ok(buildOrder({ ...validOrder(), payment: { phone: '0551234987', provider: 'xyz' } }).error);
-  assert.ok(buildOrder({ ...validOrder(), items: [{ slug: 'ohemaa-wide-leg-jean', size: 'M', quantity: 11 }] }).error);
+  assert.ok(buildOrder({ ...validOrder(), payment: { phone: '0551234987', provider: 'xyz' } }, catalog).error);
+  assert.ok(buildOrder({ ...validOrder(), items: [pre({ quantity: 11 })] }, catalog).error);
 });
 
 test('charge sends a GHS mobile money request in pesewas and reports the prompt', async () => {

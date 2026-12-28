@@ -4,7 +4,7 @@
 
 import { readRawBody, sendJson } from './_lib/http.js';
 import { paystackRequest, verifiedPaymentProblem, verifyWebhookSignature } from './_lib/paystack.js';
-import { markOrder } from './_lib/orders-store.js';
+import { fulfilPaidOrder } from './_lib/fulfil.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -29,7 +29,8 @@ export default async function handler(req, res) {
       const verified = await paystackRequest(`/transaction/verify/${encodeURIComponent(reference)}`);
       const data = verified.body?.data;
       if (data?.status === 'success' && !verifiedPaymentProblem(data)) {
-        await markOrder(reference, 'Paid', { paidAt: data.paid_at, message: data.gateway_response });
+        const results = await fulfilPaidOrder(reference, data);
+        if (results.order?.error) throw new Error(results.order.error);
       } else {
         console.error('Webhook payment did not verify', reference, data?.status, data?.amount);
       }

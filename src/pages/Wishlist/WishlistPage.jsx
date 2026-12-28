@@ -2,11 +2,12 @@ import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../../components/common/Container';
 import ProductGrid from '../../components/product/ProductGrid';
-import { products } from '../../data/products';
+import { useCatalog } from '../../hooks/useCatalog';
 import { useWishlist } from '../../hooks/useWishlist';
 import './WishlistPage.css';
 
 export default function WishlistPage() {
+  const { products } = useCatalog();
   const { productSlugs } = useWishlist();
   const savedProducts = productSlugs.map((slug) => products.find((product) => product.slug === slug)).filter(Boolean);
 

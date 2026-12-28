@@ -58,7 +58,7 @@ export default function CheckoutPage() {
   const area = deliveryAreas.find((item) => item.id === customer.deliveryArea);
 
   const orderSnapshot = useMemo(() => ({
-    items: items.map(({ name, size, quantity, price, images, lineId }) => ({ name, size, quantity, price, image: images?.[0], lineId })),
+    items: items.map(({ name, size, quantity, price, images, lineId, optionLabel, type, timing }) => ({ name, size, quantity, price, image: images?.[0], lineId, optionLabel, type, timing })),
     subtotal, discountAmount, total, discountCode: discount?.code || '',
   }), [items, subtotal, discountAmount, total, discount]);
 
@@ -167,7 +167,7 @@ export default function CheckoutPage() {
     const result = await startMobileMoneyCharge({
       customer,
       payment: { phone: payment.phone, provider: payment.provider },
-      items: items.map(({ slug, size, quantity }) => ({ slug, size, quantity })),
+      items: items.map((item) => ({ ...item.line, quantity: item.quantity })),
       discountCode: discount?.code || '',
     });
 
@@ -211,8 +211,9 @@ export default function CheckoutPage() {
         <p className="eyebrow">Payment received</p>
         <h1>Thank you. Your order is confirmed.</h1>
         <p>Your order reference is <strong>{confirmed.reference}</strong>. Keep it in case you need to contact us.</p>
-        <p>{DELIVERY_NOTE} We will be in touch on {customer.phone || 'your phone'} to arrange delivery.</p>
-        {confirmed.items?.length > 0 && <ul className="checkout-confirmed__items">{confirmed.items.map((item) => <li key={item.lineId}><span>{item.quantity} × {item.name}, size {item.size}</span><span>{formatCurrency(item.price * item.quantity)}</span></li>)}{confirmed.discountAmount > 0 && <li><span>Discount ({confirmed.discountCode})</span><span>−{formatCurrency(confirmed.discountAmount)}</span></li>}<li className="is-total"><span>Paid</span><span>{formatCurrency(confirmed.total)}</span></li></ul>}
+        <p>{confirmed.items?.some((item) => item.type === 'preorder') ? 'Your pre-order pieces are now being made for you. ' : ''}{DELIVERY_NOTE} We will be in touch on {customer.phone || 'your phone'} to arrange delivery.</p>
+        {confirmed.items?.some((item) => item.type === 'preorder') && <p className="checkout-confirmed__small">If a chosen fabric becomes unavailable, we’ll offer you another print or a full refund.</p>}
+        {confirmed.items?.length > 0 && <ul className="checkout-confirmed__items">{confirmed.items.map((item) => <li key={item.lineId}><span>{item.quantity} × {item.name}, {item.optionLabel}, size {item.size}<small>{item.type === 'ready' ? 'Ready to wear' : 'Pre-order'} · {item.timing}</small></span><span>{formatCurrency(item.price * item.quantity)}</span></li>)}{confirmed.discountAmount > 0 && <li><span>Discount ({confirmed.discountCode})</span><span>−{formatCurrency(confirmed.discountAmount)}</span></li>}<li className="is-total"><span>Paid</span><span>{formatCurrency(confirmed.total)}</span></li></ul>}
         <Link className="checkout-button" to="/shop">Continue shopping</Link>
       </div>
     </Container></section>;
@@ -253,13 +254,14 @@ export default function CheckoutPage() {
           </div>
           <label className="checkout-field" htmlFor="checkout-address">Address or nearest landmark<textarea {...fieldProps('address')} rows="3" autoComplete="street-address" placeholder="House number, street, area, landmark" />{fieldError('address')}</label>
           <div className="checkout-row">
-            <label className="checkout-field" htmlFor="checkout-gpsAddress">Ghana Post GPS address <small>(optional)</small><input {...fieldProps('gpsAddress')} placeholder="GA-123-4567" /></label>
-            <label className="checkout-field" htmlFor="checkout-notes">Delivery notes <small>(optional)</small><input {...fieldProps('notes')} placeholder="Best time to call, gate colour…" /></label>
+            <label className="checkout-field" htmlFor="checkout-gpsAddress"><span>Ghana Post GPS address <small>(optional)</small></span><input {...fieldProps('gpsAddress')} placeholder="GA-123-4567" /></label>
+            <label className="checkout-field" htmlFor="checkout-notes"><span>Delivery notes <small>(optional)</small></span><input {...fieldProps('notes')} placeholder="Best time to call, gate colour…" /></label>
           </div>
           <p className="checkout-note">{DELIVERY_NOTE}</p>
         </fieldset>
 
         <button className="checkout-button checkout-button--pay" type="submit"><Smartphone aria-hidden="true" />Pay {formatCurrency(total)} with Mobile Money</button>
+        {items.some((item) => item.type === 'preorder') && <p className="checkout-note checkout-note--preorder">Pre-order pieces are made for you after payment. If a chosen fabric becomes unavailable, we’ll offer you another print or a full refund.</p>}
         <p className="checkout-secure"><Lock aria-hidden="true" />Secured by Paystack. You approve the payment on your own phone with your PIN. IRIS never sees your PIN.</p>
       </form>
 
@@ -267,7 +269,7 @@ export default function CheckoutPage() {
         <h2>Your order</h2>
         <ul>{items.map((item) => <li key={item.lineId}>
           <img src={item.images[0]} alt="" />
-          <div><p>{item.name}</p><small>Size {item.size} · Qty {item.quantity}</small></div>
+          <div><p>{item.name}</p><small>{item.optionLabel} · Size {item.size} · Qty {item.quantity}</small><small className={`checkout-summary__timing${item.type === 'ready' ? ' is-ready' : ''}`}>{item.type === 'ready' ? 'Ready to wear' : 'Pre-order'} · {item.timing}</small></div>
           <span>{formatCurrency(item.price * item.quantity)}</span>
         </li>)}</ul>
         <div className="checkout-code">

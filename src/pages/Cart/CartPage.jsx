@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Minus, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import SectionHeading from '../../components/common/SectionHeading';
 import { useCart } from '../../hooks/useCart';
 import { formatCurrency } from '../../utils/formatCurrency';
@@ -16,6 +17,7 @@ export default function CartPage() {
   useEffect(() => { if (page > pages) setPage(pages); }, [page, pages]);
 
   return <section className="page-section cart-page"><Container>
+    <div className="page-back page-back--inline"><BackButton fallback="/shop" /></div>
     <SectionHeading eyebrow="Shopping Bag" title="Your selection." description={items.length ? 'Review your pieces, options and sizes.' : 'Your bag is currently empty.'} />
     {visible.length ? <div className="cart-list">
       {visible.map((item) => <article key={item.lineId}>

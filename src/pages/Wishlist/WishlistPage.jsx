@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import ProductGrid from '../../components/product/ProductGrid';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useWishlist } from '../../hooks/useWishlist';
@@ -13,6 +14,7 @@ export default function WishlistPage() {
 
   return <section className="wishlist-page" aria-labelledby="wishlist-title">
     <Container>
+      <div className="page-back page-back--inline"><BackButton fallback="/shop" /></div>
       <div className="wishlist-page__heading">
         <div>
           <h1 id="wishlist-title">Your Wishlist</h1>

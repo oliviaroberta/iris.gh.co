@@ -1985,33 +1985,7 @@ button:disabled {
 }
 
 /* Review submission modal */
-.review-modal { align-items: center; backdrop-filter: blur(3px); background: rgb(17 17 17 / 68%); display: flex; inset: 0; justify-content: center; padding: 1.25rem; position: fixed; -webkit-backdrop-filter: blur(3px); z-index: 130; }
-.review-modal__dialog { background: var(--color-champagne-light); border-radius: .4rem; max-height: min(48rem, 88vh); max-width: 38rem; overflow-y: auto; padding: clamp(1.75rem, 4vw, 2.75rem); position: relative; width: 100%; }
-.review-modal__close { background: transparent; border: 0; height: 2.5rem; position: absolute; right: .75rem; top: .65rem; width: 2.5rem; }
-.review-modal h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 400; }
-.review-modal form > p, .review-modal__success > p { color: var(--color-muted); font-size: .9rem; margin: .5rem 0 1.8rem; }
-.review-modal form > label { color: var(--color-text); display: block; font-size: .7rem; letter-spacing: .12em; margin-top: 1.35rem; text-transform: uppercase; }
-.review-modal form > label > span { color: var(--color-brown); }
-.review-modal form em { font-size: .68rem; font-style: normal; letter-spacing: 0; text-transform: none; }
-.review-modal input, .review-modal textarea { background: transparent; border: 1px solid rgb(62 74 63 / 28%); display: block; font-size: .9rem; letter-spacing: 0; margin-top: .55rem; padding: .75rem; resize: vertical; text-transform: none; width: 100%; }
-.review-modal input { min-height: 3.2rem; }
-.review-modal input:focus, .review-modal textarea:focus { border-color: var(--color-olive); outline: 1px solid var(--color-olive); }
-.review-modal [aria-invalid='true'] { border-color: #a42f28; }
-.review-modal small { color: #a42f28; display: block; font-size: .72rem; letter-spacing: 0; margin-top: .35rem; text-transform: none; }
-.review-modal__rating { border: 0; margin: 1.5rem 0 0; padding: 0; }
-.review-modal__rating legend { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
-.review-modal__rating > div { display: flex; gap: .55rem; margin-top: .55rem; }
-.review-modal__rating button { background: transparent; border: 0; color: #c58a00; height: 2.6rem; padding: .25rem; width: 2.6rem; }
-.review-modal__rating svg { height: 1.8rem; stroke-width: 1.6; width: 1.8rem; }
-.review-modal__submit, .review-modal__success button { background: var(--color-olive); border: 1px solid var(--color-olive); color: var(--color-champagne-light); font-size: .72rem; letter-spacing: .14em; margin-top: 1.5rem; min-height: 3.15rem; padding: .7rem 1.4rem; text-transform: uppercase; transition: background-color 160ms ease, transform 160ms ease; }
-.review-modal__submit { width: 100%; }
-.review-modal__submit:hover, .review-modal__submit:focus-visible, .review-modal__success button:hover, .review-modal__success button:focus-visible { background: var(--color-olive-dark); transform: translateY(-2px); }
-.review-modal__success { min-height: 16rem; display: grid; place-content: center; text-align: center; }
 
-@media (max-width: 540px) {
-  .review-modal { padding: .65rem; }
-  .review-modal__dialog { max-height: 94vh; padding: 1.5rem 1.1rem; }
-}
 
 /* Lookbook gallery */
 .lookbook-gallery {
@@ -2140,3 +2114,14 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
   .home-shop-edition__grid,
   .home-shop-edition__heading { max-width: 70rem; }
 }
+
+/* Back button (BackButton.jsx): a quiet text link with an arrow, top-left of the page */
+.back-button { align-items: center; background: none; border: 0; color: var(--color-olive-dark); cursor: pointer; display: inline-flex; font: inherit; font-size: .74rem; gap: .5rem; letter-spacing: .14em; min-height: 2.75rem; padding: 0; text-transform: uppercase; }
+.back-button svg { height: 1rem; stroke-width: 1.5; transition: transform 160ms ease; width: 1rem; }
+.back-button:hover svg, .back-button:focus-visible svg { transform: translateX(-3px); }
+.back-button:hover span, .back-button:focus-visible span { text-decoration: underline; text-underline-offset: .3em; }
+.back-button:focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+.page-back { padding-top: clamp(1rem, 2.5vw, 1.75rem); }
+.page-back + .product-page { padding-top: clamp(.5rem, 1.5vw, 1rem); }
+.page-back--inline { margin-bottom: clamp(.75rem, 2vw, 1.25rem); padding-top: 0; }
+.product-detail-page > .page-back { max-width: 1664px; padding-top: 0; }

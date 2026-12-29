@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import { policies } from '../../data/policies';
 import './policy.css';
 
@@ -9,6 +10,7 @@ export default function PolicyPage({ policy: key }) {
 
   return <section className="page-section policy-page"><Container>
     <article className="policy-page__article">
+      <div className="page-back page-back--inline"><BackButton fallback="/" /></div>
       <p className="eyebrow">{policy.eyebrow}</p>
       <h1>{policy.title}</h1>
       <p className="policy-page__intro">{policy.intro}</p>

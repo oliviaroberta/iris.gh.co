@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Loader2, Lock, Smartphone, X } from 'lucide-react';
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import { useCart } from '../../hooks/useCart';
 import { formatCurrency } from '../../utils/formatCurrency';
 import { DELIVERY_NOTE, deliveryAreas, findDiscount, mobileMoneyProviders, normaliseGhanaPhone } from '../../data/checkout';
@@ -229,6 +230,7 @@ export default function CheckoutPage() {
   const fieldError = (name) => errors[name] ? <span className="checkout-field__error" id={`checkout-${name}-error`}>{errors[name]}</span> : null;
 
   return <section className="page-section checkout-page"><Container>
+    <div className="page-back page-back--inline"><BackButton fallback="/cart" /></div>
     <p className="eyebrow">Checkout</p>
     <h1 className="checkout-title">Delivery and payment</h1>
 

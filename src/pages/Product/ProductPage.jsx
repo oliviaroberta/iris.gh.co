@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Minus, Plus, Truck } from 'lucide-react';
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import ImagePlaceholder from '../../components/common/ImagePlaceholder';
 import WishlistButton from '../../components/product/WishlistButton';
 import ProductReviews from '../../components/product/ProductReviews';
@@ -84,6 +85,7 @@ export default function ProductPage() {
   const buyNow = () => { if (addToBag()) navigate('/cart'); };
 
   return <div className="product-detail-page">
+    <Container className="page-back"><BackButton fallback="/shop" /></Container>
     <Container className="product-page">
       <div className="product-page__gallery">
         <div className="product-page__thumbnails" aria-label="Product images">{galleryViews.map((view, index) => <button type="button" className={`${selectedImage === index ? 'is-active' : ''}${view.detail ? ' is-detail' : ''}`} key={`${view.src}-${index}`} onClick={() => setSelectedImage(index)} aria-label={view.detail ? 'View product detail' : `View image ${index + 1}`}><img src={view.src} alt="" style={{ objectPosition: view.position }} /></button>)}</div>

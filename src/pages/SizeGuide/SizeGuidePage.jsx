@@ -1,4 +1,5 @@
 import Container from '../../components/common/Container';
+import BackButton from '../../components/common/BackButton';
 import SectionHeading from '../../components/common/SectionHeading';
 import { denimSizeChart, lengthOptions, measurementInstructions } from '../../data/sizing';
 import './size-guide.css';
@@ -7,6 +8,7 @@ export default function SizeGuidePage() {
   return (
     <div className="size-guide">
       <Container>
+        <div className="page-back page-back--inline"><BackButton fallback="/shop" /></div>
         <section className="size-guide__intro">
           <SectionHeading
             eyebrow="Size Guide"

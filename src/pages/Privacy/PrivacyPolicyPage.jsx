@@ -1,3 +1,4 @@
+import BackButton from '../../components/common/BackButton';
 import { Link } from 'react-router-dom';
 import irisLogo from '../../assets/images/branding/iris-logo-primary.webp';
 import './PrivacyPolicyPage.css';
@@ -83,7 +84,7 @@ export default function PrivacyPolicyPage() {
     <div className="privacy-page">
       <header className="privacy-header">
         <Link to="/" aria-label="Return to IRIS"><img src={irisLogo} alt="IRIS" /></Link>
-        <Link className="privacy-back" to="/">Back to IRIS</Link>
+        <BackButton className="privacy-back" fallback="/" label="Back to IRIS" />
       </header>
       <main className="privacy-content">
         <p className="privacy-eyebrow">IRIS — Rooted in Culture</p>

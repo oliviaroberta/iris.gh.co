@@ -116,5 +116,5 @@
   .shop-sort > span { display: none; }
 }
 @media (max-width: 340px) { .shop-product-grid { grid-template-columns: 1fr; } }
-@media (max-width: 460px) { .shop-footer__main { grid-template-columns: 1fr; } .shop-footer__brand { grid-column: auto; } }
+@media (max-width: 460px) { .shop-footer__main { gap: 2.25rem 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); } .shop-footer__brand, .shop-footer__connect { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .shop-product-card__media img { transition: none; } }

@@ -2112,3 +2112,10 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 .shop-product-card__availability.is-ready { color: #3f6b46; }
 
 .hero-section__intro { color: rgb(255 255 255 / 86%); font-size: clamp(.95rem, 1.4vw, 1.1rem); line-height: 1.6; margin: 0 0 1.75rem; max-width: 30rem; }
+
+/* "Where IRIS begins": portrait frame so the full outfit, down to the hem, stays in view */
+@media (min-width: 701px) {
+  .home-featured-collection__grid { grid-template-columns: minmax(14rem, 1fr) minmax(0, 0.9fr); }
+  .home-page .home-featured-collection__image,
+  .home-featured-collection__image { aspect-ratio: 4 / 5; height: auto; max-height: 40rem; min-height: 0; object-position: center bottom; }
+}

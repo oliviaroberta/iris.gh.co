@@ -78,6 +78,25 @@ export default function StoryPage() {
         label or in a detail you only notice when you look a little
         closer.
       </p>
+
+      <p>
+        That balance is at the heart of IRIS: contemporary silhouettes,
+        thoughtful craftsmanship and a sense of cultural identity that
+        feels natural rather than forced.
+      </p>
+
+      <p>
+        We design for the woman who knows who she is. She wants clothes
+        that make her feel confident and expressive, but she also wants
+        pieces she can genuinely live in, pieces that can move with her
+        from everyday moments to occasions that matter.
+      </p>
+
+      <p>
+        Every IRIS piece is an invitation to wear something familiar in
+        a new way. To carry culture forward. To express identity without
+        having to explain it.
+      </p>
     </div>
 
     {/* RIGHT — EDITORIAL PHOTOGRAPHY */}
@@ -99,7 +118,7 @@ export default function StoryPage() {
 
 
 {/* SECTION 3 — OUR PHILOSOPHY */}
-<section className="iris-story-philosophy">
+<section className="iris-story-philosophy" id="philosophy">
   <div className="iris-story-philosophy__container">
 
     {/* LEFT — PHILOSOPHY INTRODUCTION */}
@@ -127,6 +146,10 @@ export default function StoryPage() {
       <p>
         Our collections are designed to move beyond trends. We create
         pieces to be worn, remembered and returned to.
+      </p>
+
+      <p>
+        Because true style does not need an introduction.
       </p>
     </div>
 

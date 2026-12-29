@@ -1,0 +1,13 @@
+.policy-page { padding-bottom: clamp(4rem, 8vw, 7rem); }
+.policy-page__article { margin: 0 auto; max-width: 44rem; }
+.policy-page__article h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 400; line-height: 1.05; margin: .6rem 0 1.25rem; }
+.policy-page__intro { color: var(--color-olive-dark); font-size: 1.05rem; line-height: 1.75; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.policy-page__section { border-top: 1px solid var(--color-border); padding: 1.75rem 0; }
+.policy-page__section h2 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; margin-bottom: .85rem; }
+.policy-page__section p, .policy-page__section li { color: var(--color-olive-dark); font-size: .98rem; line-height: 1.75; }
+.policy-page__section p + p, .policy-page__section ul + p { margin-top: .8rem; }
+.policy-page__section ul { margin: .6rem 0 0 1.15rem; padding: 0; }
+.policy-page__section li + li { margin-top: .35rem; }
+.policy-page__section a { color: var(--color-olive); }
+.policy-page__more { border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.75rem; }
+.policy-page__more a { color: var(--color-olive); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }

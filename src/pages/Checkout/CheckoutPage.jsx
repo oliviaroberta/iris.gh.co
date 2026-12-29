@@ -262,6 +262,7 @@ export default function CheckoutPage() {
 
         <button className="checkout-button checkout-button--pay" type="submit"><Smartphone aria-hidden="true" />Pay {formatCurrency(total)} with Mobile Money</button>
         {items.some((item) => item.type === 'preorder') && <p className="checkout-note checkout-note--preorder">Pre-order pieces are made for you after payment. If a chosen fabric becomes unavailable, we’ll offer you another print or a full refund.</p>}
+        <p className="checkout-policies">By placing your order you agree to our <Link to="/shipping-delivery">Shipping &amp; Delivery</Link> and <Link to="/returns-exchanges">Returns &amp; Exchanges</Link> policies.</p>
         <p className="checkout-secure"><Lock aria-hidden="true" />Secured by Paystack. You approve the payment on your own phone with your PIN. IRIS never sees your PIN.</p>
       </form>
 

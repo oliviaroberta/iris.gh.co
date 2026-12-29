@@ -94,7 +94,6 @@ export const product = defineType({
     defineField({ name: 'denimOptions', title: 'Denim colours offered', type: 'array', group: 'preOrder', of: [defineArrayMember({ type: 'reference', to: [{ type: 'denimColour' }] })], validation: (rule) => rule.unique(), hidden: ({ document }) => document?.sellingMode === 'ready' }),
     defineField({ name: 'printOptions', title: 'Ankara prints offered', type: 'array', group: 'preOrder', of: [defineArrayMember({ type: 'reference', to: [{ type: 'ankaraPrint' }] })], validation: (rule) => rule.unique(), hidden: ({ document }) => document?.sellingMode === 'ready' }),
     defineField({ name: 'photoNote', title: 'Note under the photos', type: 'string', group: 'preOrder', description: 'e.g. "Shown in Light Wash with Kente. Yours is made in the denim and print you choose."', hidden: ({ document }) => document?.sellingMode === 'ready' }),
-    defineField({ name: 'allowCustomRequests', title: 'Allow "bring your own Ankara" requests', type: 'boolean', group: 'preOrder', initialValue: true }),
 
     defineField({ name: 'readyPieces', title: 'Ready pieces', type: 'array', group: 'ready', of: [readyPiece], hidden: ({ document }) => document?.sellingMode === 'preorder' }),
   ],

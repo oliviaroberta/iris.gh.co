@@ -43,12 +43,12 @@ npx sanity deploy          # publishes it at https://iris-storefront.sanity.stud
 
 ## 2. Airtable (orders and custom requests)
 
-Base **IRIS Orders** (`appLikMyl5AvRCLg2`) already exists, with the *Orders* and *Custom requests* tables.
+Her base (`appyLlLvDdJNdW9x3`, in her own Airtable account) has the *Orders* and *Custom requests* tables.
 
 | Name | Value |
 |---|---|
-| `AIRTABLE_TOKEN` | Personal access token (airtable.com/create/tokens) with scopes `data.records:read` and `data.records:write`, access to the **IRIS Orders** base only. **Secret.** |
-| `AIRTABLE_BASE_ID` | `appLikMyl5AvRCLg2` |
+| `AIRTABLE_TOKEN` | Personal access token (airtable.com/create/tokens) with scopes `data.records:read` and `data.records:write`, access to her IRIS base only, created from her account. **Secret.** |
+| `AIRTABLE_BASE_ID` | `appyLlLvDdJNdW9x3` |
 
 Order statuses: Awaiting payment → Paid (set automatically) → In production → Ready to deliver → Delivered.
 

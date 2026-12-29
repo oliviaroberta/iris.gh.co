@@ -9,9 +9,9 @@ import campaignTwoMobile from '../../assets/images/home/campaign-2-mobile.webp';
 import campaignThreeMobile from '../../assets/images/home/campaign-3-mobile.webp';
 
 const campaignImages = [
-  { desktop: campaignOneDesktop, mobile: campaignOneMobile, alt: 'Three women laughing with IRIS shopping bags, wearing IRIS jeans', focus: '50%' },
-  { desktop: campaignTwoDesktop, mobile: campaignTwoMobile, alt: 'Model seated beside a rail of IRIS jeans, wearing light-blue jeans with a Kente hem', focus: '30%' },
-  { desktop: campaignThreeDesktop, mobile: campaignThreeMobile, alt: 'IRIS black wide-leg jeans with an African textile side panel', focus: '72%' },
+  { desktop: campaignOneDesktop, mobile: campaignOneMobile, alt: 'Three women laughing with IRIS shopping bags, wearing IRIS jeans', focus: '75%' },
+  { desktop: campaignTwoDesktop, mobile: campaignTwoMobile, alt: 'Model seated beside a rail of IRIS jeans, wearing light-blue jeans with a Kente hem', focus: '75%' },
+  { desktop: campaignThreeDesktop, mobile: campaignThreeMobile, alt: 'Three women wearing IRIS wide-leg jeans with African textile side panels', focus: '75%' },
 ];
 
 export default function HeroSection() {

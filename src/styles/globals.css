@@ -2052,11 +2052,11 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 }
 
 /* Home: shop the edition */
-.home-shop-edition { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.home-shop-edition { padding: clamp(3rem, 5vw, 4.5rem) 0; }
 .home-shop-edition__heading { align-items: end; display: flex; gap: 1rem; justify-content: space-between; margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 .home-shop-edition__heading h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1.05; margin-top: .5rem; }
 .home-shop-edition__all { border-bottom: 1px solid currentColor; color: inherit; font-size: .78rem; letter-spacing: .14em; padding-bottom: .2rem; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-.home-shop-edition__grid { display: grid; gap: clamp(1rem, 2vw, 1.75rem); grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); max-width: 62rem; }
+.home-shop-edition__grid { display: grid; gap: clamp(1rem, 2vw, 1.75rem); grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); margin-inline: auto; max-width: 54rem; }
 .home-shop-edition__media { background: var(--color-champagne); overflow: hidden; position: relative; }
 .home-shop-edition__media > a { display: block; position: relative; }
 .home-shop-edition__media img { aspect-ratio: 3 / 4; display: block; object-fit: cover; object-position: center top; transition: opacity 450ms ease, transform 600ms cubic-bezier(.22, 1, .36, 1); width: 100%; }
@@ -2121,10 +2121,14 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 }
 
 /* Homepage "Our Story": text only, centred */
-.home-story-preview--text { padding: clamp(4rem, 9vw, 7rem) var(--page-padding); }
+.home-story-preview--text { padding: clamp(3rem, 6vw, 4.5rem) var(--page-padding); }
 .home-story-preview--text .home-story-preview__copy { align-items: center; display: flex; flex-direction: column; margin: 0 auto; max-width: 40rem; padding: 0; text-align: center; }
 .home-story-preview--text .section-heading { align-items: center; text-align: center; }
 .home-story-preview--text .home-story-preview__body { margin-left: auto; margin-right: auto; }
 .home-story-preview--text .button { align-self: center; }
 .home-page__story .home-story-preview--text .home-story-preview__copy { transform: translateY(1.5rem); }
 .home-page__story.is-visible .home-story-preview--text .home-story-preview__copy { transform: none; }
+
+/* Shop the edition: heading lines up with the centred cards */
+@media (min-width: 901px) { .home-shop-edition__heading { margin-inline: auto; max-width: 54rem; } }
+.home-featured-collection { padding-block: clamp(2.5rem, 4.5vw, 3.5rem); }

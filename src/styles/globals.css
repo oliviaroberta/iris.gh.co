@@ -2119,3 +2119,8 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
   .home-page .home-featured-collection__image,
   .home-featured-collection__image { aspect-ratio: 4 / 5; height: auto; max-height: 40rem; min-height: 0; object-position: center bottom; }
 }
+
+/* Homepage "Our Story": upright frame so all three Kente hems stay in view */
+.home-page .home-story-preview__image,
+.home-story-preview__image { aspect-ratio: 4 / 5; height: auto; max-height: 50rem; min-height: 0; object-position: center bottom; width: 100%; }
+.home-story-preview__grid { align-items: center; }

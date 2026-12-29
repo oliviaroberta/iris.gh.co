@@ -54,7 +54,6 @@ export const fallbackCatalog = {
       photoNote: 'Shown in Light Wash with Kente. Yours is made in the denim and print you choose.',
       denimOptions: ALL_DENIMS,
       printOptions: ALL_PRINTS,
-      allowCustomRequests: true,
       readyPieces: [],
     },
     {
@@ -79,7 +78,6 @@ export const fallbackCatalog = {
       photoNote: 'Shown in Black with Zigzag Ankara. Yours is made in the denim and print you choose.',
       denimOptions: ALL_DENIMS,
       printOptions: ALL_PRINTS,
-      allowCustomRequests: true,
       readyPieces: [],
     },
     {
@@ -101,7 +99,6 @@ export const fallbackCatalog = {
       photoNote: 'Shown in Dark Indigo with Zigzag Ankara. Yours is made in the denim and print you choose.',
       denimOptions: ALL_DENIMS,
       printOptions: ALL_PRINTS,
-      allowCustomRequests: true,
       readyPieces: [],
     },
   ],

@@ -14,8 +14,6 @@ Each **style** (e.g. Ohemaa) is set in Sanity to one of:
   Stock goes down automatically when a payment is confirmed, and sold-out sizes can't be bought.
 - **Both**: the page shows "Ready to wear" and "Made for you" side by side.
 
-Customers with their own fabric use **Request a custom pair** (`/custom-request`). Requests land in Airtable →
-*Custom requests* with the photo. She quotes on WhatsApp and sends a Paystack payment link from her dashboard.
 
 ## 1. Sanity (products)
 
@@ -41,9 +39,9 @@ npx sanity login
 npx sanity deploy          # publishes it at https://iris-storefront.sanity.studio
 ```
 
-## 2. Airtable (orders and custom requests)
+## 2. Airtable (orders)
 
-Her base (`appyLlLvDdJNdW9x3`, in her own Airtable account) has the *Orders* and *Custom requests* tables.
+Her base (`appyLlLvDdJNdW9x3`, in her own Airtable account) has the *Orders* table. (The *Custom requests* table is unused for now.)
 
 | Name | Value |
 |---|---|
@@ -69,7 +67,6 @@ Test mode MoMo number: `055 123 4987` (MTN).
 - Real denim colours and Ankara prints, each with a fabric photo (the two prints in the built-in catalog
   are cut from the studio photos as stand-ins).
 - Delivery fees (`src/data/checkout.js`; the rider currently collects them).
-- Price and lead time for custom (bring-your-own-fabric) pairs.
 - WELCOME10 currently works for every order ("first order only" isn't checked).
 
 ## Tests

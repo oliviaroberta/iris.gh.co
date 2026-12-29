@@ -17,7 +17,7 @@ export const CATALOG_QUERY = `{
   },
   "products": *[_type == "product" && hidden != true && defined(slug.current)] | order(sortOrder asc) {
     "id": _id, "slug": slug.current, name, subtitle, description, story, details, price, sizes,
-    featured, isNew, sortOrder, sellingMode, leadTime, photoNote, allowCustomRequests,
+    featured, isNew, sortOrder, sellingMode, leadTime, photoNote,
     "collection": collection->slug.current,
     "photos": photos[]{ "image": asset->url, alt },
     "denimOptions": denimOptions[]._ref,
@@ -124,7 +124,6 @@ export function normaliseCatalog(raw, resolveKey) {
       sellingMode,
       leadTime: item.leadTime || 'Ready in 1–2 weeks',
       photoNote: item.photoNote || '',
-      allowCustomRequests: item.allowCustomRequests !== false,
       denimOptions,
       printOptions,
       canPreorder,

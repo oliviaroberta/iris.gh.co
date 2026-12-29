@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronDown, Minus, Plus, Scissors, Truck } from 'lucide-react';
+import { ChevronDown, Minus, Plus, Truck } from 'lucide-react';
 import Container from '../../components/common/Container';
 import ImagePlaceholder from '../../components/common/ImagePlaceholder';
 import WishlistButton from '../../components/product/WishlistButton';
@@ -154,9 +154,6 @@ export default function ProductPage() {
           ? 'In stock. Ships in 1–3 days. Delivery fee is paid to the rider.'
           : <>Made for you after payment. <strong>{product.leadTime}.</strong> {REFUND_NOTE}</>}</p></div>
 
-        {product.allowCustomRequests && <Link className="product-options__custom" to={`/custom-request?style=${encodeURIComponent(product.slug)}`}>
-          <Scissors aria-hidden="true" /><span><strong>Have your own Ankara?</strong> Send us a photo and we’ll make your {product.name.split(' ')[0]} with it.</span>
-        </Link>}
 
         <div className="product-page__accordions">
           <details><summary>Product Details <ChevronDown aria-hidden="true" /></summary>

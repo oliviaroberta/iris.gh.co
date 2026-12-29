@@ -35,10 +35,6 @@
 .product-page__sizes .is-sold-out { color: var(--color-text-muted); cursor: not-allowed; opacity: .45; text-decoration: line-through; }
 .product-options__low { color: #8b3f36; font-size: .82rem; margin-top: .5rem; }
 
-.product-options__custom { align-items: flex-start; border: 1px dashed var(--color-border); color: inherit; display: flex; font-size: .86rem; gap: .75rem; line-height: 1.5; margin-top: 1.25rem; padding: .9rem 1rem; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; }
-.product-options__custom:hover { background: rgb(255 255 255 / 45%); border-color: var(--color-olive); }
-.product-options__custom svg { color: var(--color-olive); flex: 0 0 auto; height: 1.1rem; margin-top: .15rem; width: 1.1rem; }
-.product-options__custom strong { font-weight: 500; }
 
 .product-page__accordions ul { margin: .75rem 0 0 1.1rem; }
 .product-page__accordions li { font-size: .9rem; line-height: 1.6; }

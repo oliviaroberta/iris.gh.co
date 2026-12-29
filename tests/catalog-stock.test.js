@@ -5,7 +5,6 @@ import { buildOrder, readyItemsForMetadata } from '../api/_lib/order.js';
 import { loadCatalog, resetCatalogCache } from '../api/_lib/catalog.js';
 import { reduceStockForOrder } from '../api/_lib/stock.js';
 import charge from '../api/checkout/charge.js';
-import customRequest, { validateRequest } from '../api/custom-request.js';
 
 // A catalog shaped like the Sanity query result.
 const sanityResult = {
@@ -145,27 +144,4 @@ test('stock reduction ignores malformed entries', async () => {
   assert.equal(calls.length, 0);
 });
 
-test('custom requests are validated', () => {
-  const ok = validateRequest({ fullName: 'Efua', phone: '0201234567', style: 'ohemaa', fabricSource: 'dropoff', size: 'M' }, catalog);
-  assert.equal(ok.request.style, 'Ohemaa');
-  assert.equal(ok.request.fabricSource, 'Customer will drop it at the studio');
-  assert.deepEqual(validateRequest({ fullName: 'E', phone: '12', style: 'x', fabricSource: 'teleport' }, catalog).fields, ['fullName', 'phone', 'style', 'fabricSource']);
-  assert.match(validateRequest({ fullName: 'Efua', phone: '0201234567', style: 'ohemaa', fabricSource: 'source' }, catalog).error, /photo or describe/);
-  assert.deepEqual(validateRequest({ fullName: 'Efua', phone: '0201234567', style: 'ohemaa', fabricSource: 'dropoff', photo: 'data:text/html;base64,AAAA' }, catalog).fields, ['photo']);
-});
 
-test('custom request is saved to Airtable with the photo attached', async () => {
-  process.env.AIRTABLE_TOKEN = 'pat_x';
-  process.env.AIRTABLE_BASE_ID = 'appTEST';
-  mockFetch((url) => url.includes('content.airtable.com') ? { json: { id: 'rec1' } } : { json: { records: [{ id: 'rec1' }] } });
-  const response = res();
-  await customRequest({ method: 'POST', headers: {}, body: { fullName: 'Efua Asante', phone: '0201234567', style: 'ohemaa-wide-leg-jean', fabricSource: 'rider', photo: 'data:image/jpeg;base64,/9j/4AAQ', notes: 'Hem only' } }, response);
-  assert.equal(response.statusCode, 200);
-  assert.match(response.body.reference, /^REQ-/);
-  assert.equal(response.body.photoSaved, true);
-  assert.match(calls[0].url, /api\.airtable\.com\/v0\/appTEST\/Custom%20requests/);
-  assert.equal(calls[0].body.records[0].fields.Fabric, 'Customer will send it by rider');
-  assert.equal(calls[0].body.records[0].fields.Status, 'New');
-  assert.equal(calls[1].url, 'https://content.airtable.com/v0/appTEST/rec1/Fabric%20photo/uploadAttachment');
-  assert.deepEqual(calls[1].body, { contentType: 'image/jpeg', file: '/9j/4AAQ', filename: 'fabric.jpg' });
-});

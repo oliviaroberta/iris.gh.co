@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronDown, Minus, Plus, Truck } from 'lucide-react';
+import { Minus, Plus, Truck } from 'lucide-react';
 import Container from '../../components/common/Container';
 import ImagePlaceholder from '../../components/common/ImagePlaceholder';
 import WishlistButton from '../../components/product/WishlistButton';
+import ProductReviews from '../../components/product/ProductReviews';
 import { useCart } from '../../hooks/useCart';
 import { useCatalog } from '../../hooks/useCatalog';
 import { formatCurrency } from '../../utils/formatCurrency';
@@ -154,21 +155,9 @@ export default function ProductPage() {
           ? 'In stock. Ships in 1–3 days. Delivery fee is paid to the rider.'
           : <>Made for you after payment. <strong>{product.leadTime}.</strong> {REFUND_NOTE}</>}</p></div>
 
-
-        <div className="product-page__accordions">
-          <details><summary>Product Details <ChevronDown aria-hidden="true" /></summary>
-            {(product.story || product.description).split(/\n\s*\n/).map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
-            {product.details.length > 0 && <ul>{product.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
-          </details>
-          <details><summary>Size &amp; Fit <ChevronDown aria-hidden="true" /></summary><p>Available in {product.sizes.join(', ')}. Check the <Link to="/size-guide">IRIS size guide</Link> before ordering.</p></details>
-          <details><summary>Pre-orders &amp; Delivery <ChevronDown aria-hidden="true" /></summary><p>Pre-order pieces are made for you after payment and are {product.leadTime.toLowerCase()}. Ready-to-wear pieces ship in 1–3 days. {REFUND_NOTE}</p></details>
-        </div>
       </div>
     </Container>
 
-    <Container className="product-reviews">
-      <div className="product-reviews__heading"><div><p className="eyebrow">From our customers</p><h2>Reviews</h2></div></div>
-      <div className="product-reviews__empty"><p>A considered experience, in your words.</p><span>Customer reviews will appear here once they are available.</span></div>
-    </Container>
+    <ProductReviews product={product} />
   </div>;
 }

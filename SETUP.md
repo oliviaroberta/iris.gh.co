@@ -72,3 +72,13 @@ Test mode MoMo number: `055 123 4987` (MTN).
 ## Tests
 
 `npm test` runs all API tests (Paystack, Airtable and Sanity are mocked).
+
+## Customer reviews
+
+Product pages have a "Write a review" button. Each review is saved to the **Reviews** table in the
+same Airtable base as Orders, with Status **Pending**. Nothing shows on the site until someone
+changes Status to **Approved** in Airtable (set **Rejected** to hide one). Approved reviews appear
+on the product page within about a minute. The customer's email, if given, is never shown.
+
+Uses the same `AIRTABLE_TOKEN` and `AIRTABLE_BASE_ID`. Optional: `AIRTABLE_REVIEWS_TABLE` if the
+table is renamed (default "Reviews").

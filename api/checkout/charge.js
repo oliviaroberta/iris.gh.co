@@ -7,7 +7,7 @@ import { isAllowedOrigin, methodNotAllowed, readJsonBody, sendJson } from '../_l
 import { buildOrder, createReference, readyItemsForMetadata, summariseItems } from '../_lib/order.js';
 import { CatalogUnavailableError, loadCatalog } from '../_lib/catalog.js';
 import { friendlyFailure, mapPaystackStatus, paystackRequest, PaystackConfigError } from '../_lib/paystack.js';
-import { saveNewOrder } from '../_lib/orders-store.js';
+import { markOrder, saveNewOrder } from '../_lib/orders-store.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
@@ -68,6 +68,7 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     if (error instanceof PaystackConfigError) {
+      await markFailed(reference, 'Payments not switched on (PAYSTACK_SECRET_KEY missing)');
       return sendJson(res, 503, { ok: false, code: 'PAYMENTS_NOT_CONFIGURED', error: 'Online payment is not switched on yet. Please contact us to order.' });
     }
     // Timed out or network error: the prompt may or may not have been sent. Let the client poll.
@@ -79,10 +80,12 @@ export default async function handler(req, res) {
   if (!result.body?.status || !data) {
     const message = result.body?.message || 'Paystack could not start this payment.';
     console.warn('Paystack rejected charge', reference, result.httpStatus, message);
+    await markFailed(reference, `Paystack refused: ${message}`);
     return sendJson(res, 400, { ok: false, reference, code: 'CHARGE_REJECTED', error: message });
   }
 
   const state = mapPaystackStatus(data.status);
+  if (state === 'failed') await markFailed(reference, data.gateway_response || data.message || 'Declined');
   return sendJson(res, 200, {
     ok: true,
     reference,
@@ -90,4 +93,9 @@ export default async function handler(req, res) {
     total: order.total,
     message: state === 'failed' ? friendlyFailure(data) : (data.display_text || 'Check your phone and enter your mobile money PIN to approve the payment.'),
   });
+}
+
+// A refused or declined attempt should not sit in Airtable as "Awaiting payment".
+async function markFailed(reference, message) {
+  try { await markOrder(reference, 'Failed', { message }); } catch (error) { console.error('Could not mark order failed', reference, error.message); }
 }

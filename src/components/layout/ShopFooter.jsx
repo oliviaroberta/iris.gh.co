@@ -7,11 +7,9 @@ import logo from '../../assets/images/branding/iris-logo-primary.webp';
 
 const Facebook = () => <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1h-3c-4 0-6 2-6 6v2H6v4h3v9z" /></svg>;
 const socialIcons = { Instagram: Camera, Facebook, TikTok: Music2 };
-const exploreLinks = [
-  { label: 'Shop All', to: '/shop' },
-  { label: 'Our Story', to: '/our-story' },
+const aboutLinks = [
+  ...(footerNavigation.find((group) => group.title === 'About IRIS')?.links || []),
   { label: 'Lookbook', to: '/lookbook' },
-  { label: 'Contact', to: '/contact' },
 ];
 const customerCare = footerNavigation.find((group) => group.title === 'Customer Care')?.links || [];
 
@@ -27,9 +25,9 @@ export default function ShopFooter() {
           <a className="shop-footer__email" href={`mailto:${brand.email}`}>{brand.email}</a>
         </div>
 
-        <nav className="shop-footer__column" aria-label="Explore">
-          <h2>Explore</h2>
-          {exploreLinks.map((link) => <Link key={link.label} to={link.to}>{link.label}</Link>)}
+        <nav className="shop-footer__column" aria-label="About IRIS">
+          <h2>About IRIS</h2>
+          {aboutLinks.map((link) => <Link key={link.label} to={link.to}>{link.label}</Link>)}
         </nav>
 
         <nav className="shop-footer__column" aria-label="Customer care">

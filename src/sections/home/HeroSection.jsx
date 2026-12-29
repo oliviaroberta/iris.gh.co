@@ -50,11 +50,13 @@ export default function HeroSection() {
           <p className="eyebrow">SS26 - Heritage Denim Edition</p>
 
           <h1>
-            <span className="hero-section__title-emphasis">Rooted in culture.</span>
-            <span className="hero-section__title-secondary">Made for you.</span>
+            <span className="hero-section__title-emphasis">Denim, reimagined</span>
+            <span className="hero-section__title-secondary">through culture.</span>
           </h1>
 
-          <Button to="/shop">Explore the Collection</Button>
+          <p className="hero-section__intro">Discover IRIS, a contemporary women’s denim brand with an unmistakably African soul.</p>
+
+          <Button to="/shop">Discover the collection</Button>
         </div>
       </Container>
     </section>

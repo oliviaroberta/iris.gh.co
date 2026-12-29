@@ -10,7 +10,7 @@ export const collection = defineType({
     defineField({ name: 'title', type: 'string', validation: (rule) => rule.required().max(60) }),
     defineField({ name: 'slug', title: 'Web address', type: 'slug', options: { source: 'title' }, validation: (rule) => rule.required() }),
     defineField({ name: 'season', type: 'string', description: 'e.g. SS26', validation: (rule) => rule.max(20) }),
-    defineField({ name: 'description', type: 'text', rows: 3, validation: (rule) => rule.max(400) }),
+    defineField({ name: 'description', type: 'text', rows: 6, validation: (rule) => rule.max(1500) }),
     defineField({
       name: 'coverImage',
       type: 'image',

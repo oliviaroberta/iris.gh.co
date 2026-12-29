@@ -134,6 +134,23 @@ test('charge saves the order to Airtable before charging when configured', async
   assert.match(calls[1].url, /paystack/);
 });
 
+test('a payment Paystack refuses is marked Failed in Airtable', async () => {
+  process.env.AIRTABLE_TOKEN = 'pat_test';
+  process.env.AIRTABLE_BASE_ID = 'appTEST';
+  mockFetch((url, init) => {
+    if (url.includes('paystack')) return { status: 400, json: { status: false, message: 'Invalid phone number' } };
+    if (url.includes('filterByFormula')) return { json: { records: [{ id: 'recOrder', fields: { Status: 'Awaiting payment' } }] } };
+    return { json: { records: [{ id: 'recOrder' }] } };
+  });
+  const res = responseMock();
+  await charge({ method: 'POST', headers: {}, body: validOrder() }, res);
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body.error, 'Invalid phone number');
+  const patch = calls.find((call) => call.init.method === 'PATCH');
+  assert.equal(patch.body.fields.Status, 'Failed');
+  assert.match(patch.body.fields['Payment message'], /Invalid phone number/);
+});
+
 test('charge does not take money if the order cannot be saved', async () => {
   process.env.AIRTABLE_TOKEN = 'pat_test';
   process.env.AIRTABLE_BASE_ID = 'appTEST';

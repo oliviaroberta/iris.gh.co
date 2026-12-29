@@ -1,8 +1,11 @@
 import './StoryPage.css';
 import storyDuoImage from '../../assets/images/home/campaign-1-mobile.webp';
 
-// Set to true once the founder's portrait, name and personal note are ready.
-const SHOW_FOUNDER_SECTION = false;
+import founderPortrait from '../../assets/images/story/founder.webp';
+
+// Fill these in when she sends them; each line only appears once it has text.
+const FOUNDER_NAME = '';
+const FOUNDER_NOTE = '';
 
 export default function StoryPage() {
   return (
@@ -75,6 +78,25 @@ export default function StoryPage() {
         label or in a detail you only notice when you look a little
         closer.
       </p>
+
+      <p>
+        That balance is at the heart of IRIS: contemporary silhouettes,
+        thoughtful craftsmanship and a sense of cultural identity that
+        feels natural rather than forced.
+      </p>
+
+      <p>
+        We design for the woman who knows who she is. She wants clothes
+        that make her feel confident and expressive, but she also wants
+        pieces she can genuinely live in, pieces that can move with her
+        from everyday moments to occasions that matter.
+      </p>
+
+      <p>
+        Every IRIS piece is an invitation to wear something familiar in
+        a new way. To carry culture forward. To express identity without
+        having to explain it.
+      </p>
     </div>
 
     {/* RIGHT — EDITORIAL PHOTOGRAPHY */}
@@ -96,7 +118,7 @@ export default function StoryPage() {
 
 
 {/* SECTION 3 — OUR PHILOSOPHY */}
-<section className="iris-story-philosophy">
+<section className="iris-story-philosophy" id="philosophy">
   <div className="iris-story-philosophy__container">
 
     {/* LEFT — PHILOSOPHY INTRODUCTION */}
@@ -125,6 +147,10 @@ export default function StoryPage() {
         Our collections are designed to move beyond trends. We create
         pieces to be worn, remembered and returned to.
       </p>
+
+      <p>
+        Because true style does not need an introduction.
+      </p>
     </div>
 
     {/* RIGHT — BRAND PRINCIPLES */}
@@ -150,16 +176,17 @@ export default function StoryPage() {
 </section>
 
 {/* SECTION 4 — MEET THE FOUNDER */}
-{SHOW_FOUNDER_SECTION && (
 <section className="iris-story-founder">
   <div className="iris-story-founder__container">
 
     {/* LEFT — FOUNDER PORTRAIT */}
     <div className="iris-story-founder__visual">
-      <div className="iris-story-founder__image-placeholder">
-        <span>FOUNDER PORTRAIT</span>
-        <small>PHOTOGRAPHY COMING SOON</small>
-      </div>
+      <img
+        className="iris-story-founder__image"
+        src={founderPortrait}
+        alt={FOUNDER_NAME ? `${FOUNDER_NAME}, founder of IRIS` : 'The founder of IRIS'}
+        loading="lazy"
+      />
     </div>
 
     {/* RIGHT — FOUNDER STORY */}
@@ -176,21 +203,16 @@ export default function StoryPage() {
 
       <div className="iris-story-founder__divider" />
 
-      <p className="iris-story-founder__placeholder">
-        A personal note from the founder of IRIS will appear here,
-        sharing the inspiration behind the brand and the vision
-        that brought it to life.
-      </p>
+      {FOUNDER_NOTE && <p className="iris-story-founder__placeholder">{FOUNDER_NOTE}</p>}
 
       <div className="iris-story-founder__signature">
-        <span>THE FOUNDER</span>
+        {FOUNDER_NAME && <span>{FOUNDER_NAME}</span>}
         <small>FOUNDER, IRIS</small>
       </div>
     </div>
 
   </div>
 </section>
-)}
     </div>
   );
 }

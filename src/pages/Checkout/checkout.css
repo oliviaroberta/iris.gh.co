@@ -132,3 +132,5 @@
 .checkout-note--preorder { margin: 0 0 1rem; }
 .checkout-confirmed__items li small { color: var(--color-text-muted); display: block; font-size: .78rem; margin-top: .1rem; }
 .checkout-confirmed__small { font-size: .85rem !important; }
+.checkout-policies { color: var(--color-text-muted); font-size: .8rem; line-height: 1.5; margin: 1rem 0 0; }
+.checkout-policies a { color: var(--color-olive); }

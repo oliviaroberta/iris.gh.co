@@ -157,7 +157,7 @@ export default function ProductPage() {
 
         <div className="product-page__accordions">
           <details><summary>Product Details <ChevronDown aria-hidden="true" /></summary>
-            <p>{product.story || product.description}</p>
+            {(product.story || product.description).split(/\n\s*\n/).map((paragraph) => <p key={paragraph.slice(0, 40)}>{paragraph}</p>)}
             {product.details.length > 0 && <ul>{product.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
           </details>
           <details><summary>Size &amp; Fit <ChevronDown aria-hidden="true" /></summary><p>Available in {product.sizes.join(', ')}. Check the <Link to="/size-guide">IRIS size guide</Link> before ordering.</p></details>

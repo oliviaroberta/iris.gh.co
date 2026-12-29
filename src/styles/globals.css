@@ -2132,3 +2132,11 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 /* Shop the edition: heading lines up with the centred cards */
 @media (min-width: 901px) { .home-shop-edition__heading { margin-inline: auto; max-width: 54rem; } }
 .home-featured-collection { padding-block: clamp(2.5rem, 4.5vw, 3.5rem); }
+
+/* Homepage desktop: use more of the screen width, less empty margin at the sides */
+@media (min-width: 901px) {
+  .home-page .container { max-width: 90rem; padding-inline: clamp(2rem, 5vw, 4.5rem); }
+  .home-featured-collection__grid { gap: clamp(3rem, 6vw, 6rem); max-width: none; }
+  .home-shop-edition__grid,
+  .home-shop-edition__heading { max-width: 70rem; }
+}

@@ -2082,6 +2082,7 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 .hero-section__content .eyebrow { color: rgb(255 255 255 / 88%); justify-self: start; width: auto; }
 .hero-section__content .eyebrow::before { display: none; }
 .hero-section__content .button { justify-self: start; }
+.hero-section__title-secondary { text-align: left; }
 @media (max-width: 700px) {
   .hero-section .container { align-items: flex-end; padding-bottom: 3.5rem; }
   .hero-section__content { max-width: 100%; padding-top: 0; }

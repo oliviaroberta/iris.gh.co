@@ -46,3 +46,11 @@
 .product-page__content .product-options .product-page__sizes { margin-top: 1.75rem; }
 .product-page__content .product-options .product-page__sizes legend { float: left; margin-bottom: .1rem; width: 100%; }
 .product-page__content .product-options .product-page__sizes > div { clear: both; }
+
+/* Galleries with many photos: the thumbnail strip scrolls instead of overflowing. */
+.product-page__thumbnails { align-self: start; max-height: min(52rem, 72vw); overflow-y: auto; scrollbar-width: thin; }
+.product-page__thumbnails button { flex: 0 0 auto; }
+@media (max-width: 900px) {
+  .product-page__thumbnails { max-height: none; max-width: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .product-page__thumbnails::-webkit-scrollbar { display: none; }
+}

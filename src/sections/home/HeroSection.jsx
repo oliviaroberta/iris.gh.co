@@ -9,9 +9,9 @@ import campaignTwoMobile from '../../assets/images/home/campaign-2-mobile.webp';
 import campaignThreeMobile from '../../assets/images/home/campaign-3-mobile.webp';
 
 const campaignImages = [
-  { desktop: campaignOneDesktop, mobile: campaignOneMobile, alt: 'Three women laughing with IRIS shopping bags, wearing IRIS jeans' },
-  { desktop: campaignTwoDesktop, mobile: campaignTwoMobile, alt: 'Model seated beside a rail of IRIS jeans, wearing light-blue jeans with a Kente hem' },
-  { desktop: campaignThreeDesktop, mobile: campaignThreeMobile, alt: 'Three women wearing IRIS wide-leg jeans with African textile side panels' },
+  { desktop: campaignOneDesktop, mobile: campaignOneMobile, alt: 'Three women laughing with IRIS shopping bags, wearing IRIS jeans', focus: '50%' },
+  { desktop: campaignTwoDesktop, mobile: campaignTwoMobile, alt: 'Model seated beside a rail of IRIS jeans, wearing light-blue jeans with a Kente hem', focus: '30%' },
+  { desktop: campaignThreeDesktop, mobile: campaignThreeMobile, alt: 'IRIS black wide-leg jeans with an African textile side panel', focus: '72%' },
 ];
 
 export default function HeroSection() {
@@ -27,16 +27,16 @@ export default function HeroSection() {
     return () => window.clearInterval(interval);
   }, []);
 
-  const currentImage = campaignImages[activeImage];
 
   return (
-    <section className="hero-section" style={{ '--hero-image': `url("${currentImage.desktop}")` }}>
+    <section className="hero-section">
       {campaignImages.map((image, index) => (
         <picture key={image.desktop}>
           <source media="(max-width: 700px)" srcSet={image.mobile} />
           <img
             className={`hero-section__media${index === activeImage ? ' hero-section__media--active' : ''}`}
             src={image.desktop}
+            style={{ '--hero-focus': image.focus }}
             alt={index === activeImage ? image.alt : ''}
             aria-hidden={index !== activeImage}
             fetchPriority={index === 0 ? 'high' : 'auto'}

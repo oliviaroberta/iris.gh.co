@@ -661,19 +661,6 @@ button:disabled {
   position: relative;
 }
 
-.hero-section::before {
-  background-image: var(--hero-image);
-  background-position: center;
-  background-size: cover;
-  content: '';
-  filter: blur(16px);
-  inset: -1.5rem;
-  opacity: 0.7;
-  position: absolute;
-  transform: scale(1.05);
-  z-index: 0;
-}
-
 .hero-section__media {
   height: 100%;
   inset: 0;
@@ -696,7 +683,7 @@ button:disabled {
 }
 
 .hero-section__overlay {
-  background: rgb(0 0 0 / 20%);
+  background: linear-gradient(90deg, rgb(0 0 0 / 55%) 0%, rgb(0 0 0 / 30%) 42%, rgb(0 0 0 / 6%) 75%), linear-gradient(0deg, rgb(0 0 0 / 30%) 0%, transparent 35%);
   inset: 0;
   position: absolute;
   z-index: 2;
@@ -1656,8 +1643,7 @@ button:disabled {
 
 @media (min-width: 1025px) and (max-width: 1280px) {
   .hero-section__media {
-    object-position: 65% center;
-    transform: translateY(2rem) scale(1.08);
+    object-position: center;
   }
 
   .hero-section__overlay {
@@ -2055,10 +2041,11 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
 @media (max-width: 900px) { .lookbook-gallery { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .lookbook-gallery { grid-template-columns: 1fr; } }
 
-/* Studio campaign photography: the left of each desktop slide is soft-focus space for the headline */
-.hero-section__media { object-position: right center; }
+/* Studio campaign photography: each desktop slide is a full-width 16:9 cut of the photo.
+   --hero-focus is where the person stands, so narrower screens crop around her. */
+.hero-section__media { object-position: var(--hero-focus, 50%) center; }
 @media (min-width: 1025px) and (max-width: 1280px) {
-  .hero-section__media { object-position: right center; transform: none; }
+  .hero-section__media { object-position: var(--hero-focus, 50%) center; transform: none; }
 }
 @media (max-width: 700px) {
   .hero-section__media { object-position: center top; }

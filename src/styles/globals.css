@@ -2120,7 +2120,11 @@ a.lookbook-gallery__item:hover img { transform: scale(1.02); }
   .home-featured-collection__image { aspect-ratio: 4 / 5; height: auto; max-height: 40rem; min-height: 0; object-position: center bottom; }
 }
 
-/* Homepage "Our Story": upright frame so all three Kente hems stay in view */
-.home-page .home-story-preview__image,
-.home-story-preview__image { aspect-ratio: 4 / 5; height: auto; max-height: 50rem; min-height: 0; object-position: center bottom; width: 100%; }
-.home-story-preview__grid { align-items: center; }
+/* Homepage "Our Story": text only, centred */
+.home-story-preview--text { padding: clamp(4rem, 9vw, 7rem) var(--page-padding); }
+.home-story-preview--text .home-story-preview__copy { align-items: center; display: flex; flex-direction: column; margin: 0 auto; max-width: 40rem; padding: 0; text-align: center; }
+.home-story-preview--text .section-heading { align-items: center; text-align: center; }
+.home-story-preview--text .home-story-preview__body { margin-left: auto; margin-right: auto; }
+.home-story-preview--text .button { align-self: center; }
+.home-page__story .home-story-preview--text .home-story-preview__copy { transform: translateY(1.5rem); }
+.home-page__story.is-visible .home-story-preview--text .home-story-preview__copy { transform: none; }

@@ -1,8 +1,11 @@
 import './StoryPage.css';
 import storyDuoImage from '../../assets/images/home/campaign-1-mobile.webp';
 
-// Set to true once the founder's portrait, name and personal note are ready.
-const SHOW_FOUNDER_SECTION = false;
+import founderPortrait from '../../assets/images/story/founder.webp';
+
+// Fill these in when she sends them; each line only appears once it has text.
+const FOUNDER_NAME = '';
+const FOUNDER_NOTE = '';
 
 export default function StoryPage() {
   return (
@@ -150,16 +153,17 @@ export default function StoryPage() {
 </section>
 
 {/* SECTION 4 — MEET THE FOUNDER */}
-{SHOW_FOUNDER_SECTION && (
 <section className="iris-story-founder">
   <div className="iris-story-founder__container">
 
     {/* LEFT — FOUNDER PORTRAIT */}
     <div className="iris-story-founder__visual">
-      <div className="iris-story-founder__image-placeholder">
-        <span>FOUNDER PORTRAIT</span>
-        <small>PHOTOGRAPHY COMING SOON</small>
-      </div>
+      <img
+        className="iris-story-founder__image"
+        src={founderPortrait}
+        alt={FOUNDER_NAME ? `${FOUNDER_NAME}, founder of IRIS` : 'The founder of IRIS'}
+        loading="lazy"
+      />
     </div>
 
     {/* RIGHT — FOUNDER STORY */}
@@ -176,21 +180,16 @@ export default function StoryPage() {
 
       <div className="iris-story-founder__divider" />
 
-      <p className="iris-story-founder__placeholder">
-        A personal note from the founder of IRIS will appear here,
-        sharing the inspiration behind the brand and the vision
-        that brought it to life.
-      </p>
+      {FOUNDER_NOTE && <p className="iris-story-founder__placeholder">{FOUNDER_NOTE}</p>}
 
       <div className="iris-story-founder__signature">
-        <span>THE FOUNDER</span>
+        {FOUNDER_NAME && <span>{FOUNDER_NAME}</span>}
         <small>FOUNDER, IRIS</small>
       </div>
     </div>
 
   </div>
 </section>
-)}
     </div>
   );
 }
